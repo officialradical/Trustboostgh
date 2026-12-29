@@ -372,8 +372,8 @@ $('#orderForm').addEventListener('submit',async e=>{
    $('#orderStatus').innerHTML='Insufficient wallet balance. '+(required?'This order costs GH₵'+required.toFixed(2)+'. ':'')+'Your available balance is GH₵'+balance.toFixed(2)+(shortfall?' — please deposit at least GH₵'+shortfall.toFixed(2)+' to continue.':'')+'<br><button type="button" class="btn primary" id="insufficientBalanceDeposit" style="margin-top:12px">＋ Deposit money</button>';
    $('#insufficientBalanceDeposit').onclick=()=>openWalletTopup();
   }else{
-   $('#orderStatus').textContent=message;
-   if(message.toLowerCase().includes('wallet')||message.toLowerCase().includes('balance'))await loadProfile(user);
+   $('#orderStatus').textContent='We could not submit your order right now. Please check your wallet balance and try again. If the problem continues, contact support.';
+   await loadProfile(user);
   }
  }finally{btn.disabled=false}
 });
