@@ -96,6 +96,43 @@ body:not(.signed-in) #resendConfirm{background:#edf7fa;color:#24465a}
 body:not(.signed-in) #authStatus{color:#536c7d}
 body:not(.signed-in) .dialog .hint{color:#60798b}
 @media(max-width:600px){body:not(.signed-in) .wrap{padding-left:18px;padding-right:18px}body:not(.signed-in) #authModal{padding:110px 0 30px;gap:28px}body:not(.signed-in) #authModal .dialog{padding:30px 22px 32px;border-radius:27px}body:not(.signed-in) .auth-welcome:before{font-size:clamp(32px,8vw,42px)}body:not(.signed-in) .auth-welcome>p:last-child{font-size:16px}body:not(.signed-in) #authForm input{padding:14px 13px}}
+
+/* Reference-matched TrustBoost GH blue rocket signup design */
+body:not(.signed-in){background:radial-gradient(ellipse at 95% 0%,#087dff 0%,transparent 35%),linear-gradient(145deg,#061bb7 0%,#0636dc 52%,#087ff5 100%)!important;color:#fff!important;min-height:100vh;padding:0!important}
+body:not(.signed-in)::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 8% 28%,#ffffffaa 0 3px,transparent 4px),radial-gradient(circle at 88% 39%,#ffffff99 0 5px,transparent 6px),radial-gradient(circle at 22% 76%,#ffffff88 0 4px,transparent 5px),radial-gradient(ellipse at 100% 0%,#00c9ff88 0%,transparent 28%)}
+body:not(.signed-in) .wrap{width:100%;max-width:none;padding:0 26px 28px;box-sizing:border-box}
+body:not(.signed-in) #authModal{width:100%;min-height:100svh;padding:24px 0 28px;gap:24px;box-sizing:border-box}
+body:not(.signed-in) #authModal:before{display:none}
+body:not(.signed-in) #authModal:after{content:"🚀 TrustBoost GH";order:-2;display:block;width:100%;font-size:clamp(25px,5vw,42px);font-weight:900;letter-spacing:-1px;color:white;padding:0 2px 2px;box-sizing:border-box}
+body:not(.signed-in) .auth-welcome{order:-1;color:white;padding:0 2px 4px}
+body:not(.signed-in) .auth-welcome:before{content:"Improve your brand reputation";display:block;font-size:clamp(48px,10vw,100px);line-height:.94;letter-spacing:-3px;font-weight:950;color:#fff;margin:12px 0 22px;max-width:100%}
+body:not(.signed-in) .auth-welcome-kicker{font-size:0!important;margin:0!important}
+body:not(.signed-in) .auth-welcome h2{display:none}
+body:not(.signed-in) .auth-welcome>p:last-child{font-size:clamp(17px,2.5vw,25px);line-height:1.35;color:#fff;margin:0 0 2px;max-width:900px}
+body:not(.signed-in) #authModal .dialog{width:100%;max-width:100%;box-sizing:border-box;margin:0 auto;background:#fff;border:0;border-radius:32px;padding:28px 28px 30px;box-shadow:0 18px 50px #001b7540;color:#17345a}
+body:not(.signed-in) .tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#dceeff;border-radius:999px;padding:5px;margin:0 0 24px}
+body:not(.signed-in) .tabs .btn{border:0!important;border-radius:999px;background:transparent;color:#0641ba;padding:13px 12px;font-size:18px;font-weight:800}
+body:not(.signed-in) .tabs .btn.primary{background:#0751f2!important;color:#fff!important;box-shadow:0 5px 12px #0751f233}
+body:not(.signed-in) #authForm{display:grid;gap:13px}
+body:not(.signed-in) #authForm .field{gap:0;margin:0!important}
+body:not(.signed-in) #authForm label{font-size:0;line-height:0}
+body:not(.signed-in) #authForm input{height:58px;box-sizing:border-box;background:#dff2ff!important;border:1px solid #dff2ff!important;border-radius:17px;color:#102f60;padding:15px 18px;font-size:17px}
+body:not(.signed-in) #authForm input::placeholder{color:#173c68;opacity:1}
+body:not(.signed-in) #authSubmit{height:62px;border-radius:18px;background:linear-gradient(90deg,#0752f4,#087bf4)!important;color:#fff!important;font-size:20px;font-weight:900;margin-top:3px!important}
+body:not(.signed-in) #resendConfirm{background:#edf6ff;color:#17416d}
+body:not(.signed-in) #authStatus{color:#536b85}
+body:not(.signed-in) .dialog .hint{color:#60798b}
+@media(max-width:600px){
+body:not(.signed-in) .wrap{padding:0 24px 24px}
+body:not(.signed-in) #authModal{padding:26px 0 24px;gap:20px}
+body:not(.signed-in) #authModal:after{font-size:30px}
+body:not(.signed-in) .auth-welcome:before{font-size:clamp(47px,12vw,78px);letter-spacing:-2.5px;margin:10px 0 18px}
+body:not(.signed-in) .auth-welcome>p:last-child{font-size:18px;line-height:1.35}
+body:not(.signed-in) #authModal .dialog{padding:24px 22px 26px;border-radius:28px}
+body:not(.signed-in) .tabs .btn{font-size:17px;padding:12px 8px}
+body:not(.signed-in) #authForm input{height:56px;font-size:16px}
+body:not(.signed-in) #authSubmit{height:60px;font-size:19px}
+}
 </style>
 </head>
 <body><div class="wrap">
