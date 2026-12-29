@@ -238,6 +238,70 @@ img,video,iframe,svg,canvas{max-width:100%}
 input,select,textarea,button{max-width:100%}
 .order,.wallet-activity-row,.setting-row,.referral-invite-row{min-width:0;max-width:100%;overflow-wrap:anywhere}
 </style>
+<style>
+/* Large branded platform tiles inspired by the selected reference */
+#platforms{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#platforms .platform{min-height:0;height:auto;aspect-ratio:1/0.88;padding:22px 10px 18px;border:1px solid #352d38;border-radius:30px;background:#1b161e;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:15px;transition:transform .18s,border-color .18s,box-shadow .18s}
+#platforms .platform:hover,#platforms .platform.active{border-color:#f02bd0;box-shadow:0 0 0 2px #f02bd022;transform:translateY(-2px)}
+#platforms .platform strong{font-size:clamp(16px,3.6vw,23px);font-weight:800;margin:0;line-height:1.15}
+#platforms .brand-icon{width:clamp(62px,15vw,96px);height:clamp(62px,15vw,96px);border-radius:26px;display:grid;place-items:center;font-size:clamp(38px,9vw,60px);font-weight:900;color:white;line-height:1}
+#platforms .brand-icon.tiktok{background:#050505;text-shadow:3px 2px #ff315d,-3px -2px #21d4e8}
+#platforms .brand-icon.instagram{background:linear-gradient(135deg,#833ab4,#e1306c 55%,#f77737)}
+#platforms .brand-icon.facebook{background:#0866ff;font-family:Arial,sans-serif;font-size:clamp(54px,12vw,78px);padding-top:12px}
+#platforms .brand-icon.telegram{background:#28a8e9;font-size:clamp(39px,9vw,58px)}
+#platforms .brand-icon.youtube{background:#ff0808;font-size:clamp(38px,9vw,55px)}
+#platforms .brand-icon.whatsapp{background:#20c968;font-size:clamp(42px,10vw,60px)}
+#platforms .brand-icon.xbrand{background:#050505;font-size:clamp(39px,9vw,58px)}
+@media(max-width:600px){#platforms{gap:12px}#platforms .platform{border-radius:26px;padding:16px 6px;gap:12px}#platforms .platform strong{font-size:16px}}
+@media(max-width:360px){#platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style>
+.wallet-activity-list{display:grid;gap:10px}
+.wallet-activity-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px;border:1px solid #39313c;border-radius:16px;background:#1b161e}
+.wallet-activity-row>div{display:grid;gap:5px}
+.wallet-activity-row small{color:#aaa;font-size:12px}
+.wallet-activity-row>strong{white-space:nowrap}
+.wallet-activity-row .btn{padding:9px 13px}
+
+/* Emerald header and account branding correction */
+.brand .mark{background:none!important;color:#55e894!important}
+.brand .mark:after{color:#55e894!important;background:transparent!important}
+.account-summary strong,.account-summary .userLabel,.account-summary #headerUsername{color:#55e894!important}
+.balance-pill{background:#0d2118!important;border:1px solid #28794c!important}
+.account-summary #headerBalance{color:#f2fff6!important}
+.top{background:#091b12!important}
+</style>
+
+<style id="wallet-mobile-text-polish">
+/* Keep all stylesheet rules inside the document head. */
+#walletPage .wallet-card{display:flex;flex-direction:column;gap:0}
+#walletPage .wallet-label{font-size:15px;line-height:1.4;margin:0 0 5px}
+#walletPage .wallet-total{display:block;line-height:1.08;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#walletPage .wallet-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+#walletPage .wallet-meta>div{min-width:0;display:flex;flex-direction:column;gap:3px;line-height:1.35}
+#walletPage .wallet-meta>div strong{font-size:clamp(18px,5vw,22px);line-height:1.2}
+#walletPage .wallet-card .invite{white-space:nowrap;max-width:100%;padding:12px 14px;font-size:14px}
+#walletPage .wallet-card .add-funds{display:block;line-height:1.25;text-align:center}
+#walletPage .wallet-footnote{font-size:13px;line-height:1.55;margin-top:12px;overflow-wrap:anywhere}
+#walletPage .activity-title{line-height:1.25;margin:22px 0 12px}
+#walletPage .wallet-activity-list{display:grid;gap:12px}
+#walletPage .wallet-activity-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:16px}
+#walletPage .wallet-activity-row>div{min-width:0;display:grid;gap:5px}
+#walletPage .wallet-activity-row>div>strong{font-size:15px;line-height:1.3}
+#walletPage .wallet-activity-row small{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+#walletPage .wallet-activity-row>strong{font-size:15px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+#walletPage .wallet-activity-row .btn{grid-column:1/-1;justify-self:start}
+@media(max-width:420px){
+ #walletPage .wallet-card{padding:20px 18px!important}
+ #walletPage .wallet-total{font-size:clamp(38px,11vw,46px);letter-spacing:-1.5px}
+ #walletPage .wallet-meta{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ #walletPage .wallet-card .invite{font-size:12px;padding:10px 11px}
+ #walletPage .wallet-footnote{font-size:12px}
+ #walletPage .wallet-activity-row{padding:14px 12px;gap:8px}
+ #walletPage .wallet-activity-row>strong{font-size:13px}
+}
+</style>
 </head>
 <body><div class="wrap">
 <header class="top"><div class="brand"><span class="mark">TB</span><span>TrustBoost <span style="color:var(--accent)">GH</span></span></div>
@@ -599,38 +663,6 @@ body:not(.signed-in) #authModal #authStatus{color:#536b85!important}
 body:not(.signed-in) #authModal .dialog .hint{color:#60798b!important}
 </style>
 
-</body></html>
-<style>
-/* Large branded platform tiles inspired by the selected reference */
-#platforms{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#platforms .platform{min-height:0;height:auto;aspect-ratio:1/0.88;padding:22px 10px 18px;border:1px solid #352d38;border-radius:30px;background:#1b161e;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:15px;transition:transform .18s,border-color .18s,box-shadow .18s}
-#platforms .platform:hover,#platforms .platform.active{border-color:#f02bd0;box-shadow:0 0 0 2px #f02bd022;transform:translateY(-2px)}
-#platforms .platform strong{font-size:clamp(16px,3.6vw,23px);font-weight:800;margin:0;line-height:1.15}
-#platforms .brand-icon{width:clamp(62px,15vw,96px);height:clamp(62px,15vw,96px);border-radius:26px;display:grid;place-items:center;font-size:clamp(38px,9vw,60px);font-weight:900;color:white;line-height:1}
-#platforms .brand-icon.tiktok{background:#050505;text-shadow:3px 2px #ff315d,-3px -2px #21d4e8}
-#platforms .brand-icon.instagram{background:linear-gradient(135deg,#833ab4,#e1306c 55%,#f77737)}
-#platforms .brand-icon.facebook{background:#0866ff;font-family:Arial,sans-serif;font-size:clamp(54px,12vw,78px);padding-top:12px}
-#platforms .brand-icon.telegram{background:#28a8e9;font-size:clamp(39px,9vw,58px)}
-#platforms .brand-icon.youtube{background:#ff0808;font-size:clamp(38px,9vw,55px)}
-#platforms .brand-icon.whatsapp{background:#20c968;font-size:clamp(42px,10vw,60px)}
-#platforms .brand-icon.xbrand{background:#050505;font-size:clamp(39px,9vw,58px)}
-@media(max-width:600px){#platforms{gap:12px}#platforms .platform{border-radius:26px;padding:16px 6px;gap:12px}#platforms .platform strong{font-size:16px}}
-@media(max-width:360px){#platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-
-<style>
-.wallet-activity-list{display:grid;gap:10px}
-.wallet-activity-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px;border:1px solid #39313c;border-radius:16px;background:#1b161e}
-.wallet-activity-row>div{display:grid;gap:5px}
-.wallet-activity-row small{color:#aaa;font-size:12px}
-.wallet-activity-row>strong{white-space:nowrap}
-.wallet-activity-row .btn{padding:9px 13px}
-
-/* Emerald header and account branding correction */
-.brand .mark{background:none!important;color:#55e894!important}
-.brand .mark:after{color:#55e894!important;background:transparent!important}
-.account-summary strong,.account-summary .userLabel,.account-summary #headerUsername{color:#55e894!important}
-.balance-pill{background:#0d2118!important;border:1px solid #28794c!important}
-.account-summary #headerBalance{color:#f2fff6!important}
-.top{background:#091b12!important}
-</style>
+</body>
+</body>
+</html>
