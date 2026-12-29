@@ -189,24 +189,28 @@ body:not(.signed-in) #authModal .dialog{color:#17345a!important}
 #platforms .platform strong{font-size:16px;margin:0}
 @media(max-width:600px){#platforms .platform{height:142px;min-height:142px;padding:10px 4px;gap:8px}#platforms .brand-icon{width:58px;height:58px;border-radius:17px}#platforms .brand-icon img{width:33px;height:33px}#platforms .platform strong{font-size:14px}}
 
-/* TrustBoost GH full-site emerald theme */
-:root{color-scheme:dark;--bg:#071710;--panel:#0d2118;--panel2:#123323;--line:#24543a;--text:#f2fff6;--muted:#a8c5b2;--accent:#35d07f;--blue:#66e6a2}
-html,body{background-color:#071710!important;color:#f2fff6!important}
-body{background-image:radial-gradient(ellipse at 15% -10%,#164b32 0,transparent 42%)!important}
-.top,.bottom-nav{background:#091b12!important;border-color:#24543a!important}
-.mark,.btn.primary,.search-button,.place-order-button{background:linear-gradient(135deg,#39dc86,#19a85e)!important;color:#04180d!important;border-color:#39dc86!important}
-.panel,.dialog,.wallet-card,.order-card,.account-summary,.more-page,.orders-page,.invite-page,.referral-page{background:linear-gradient(150deg,#10291c,#0b1c13)!important;border-color:#24543a!important}
-.platform{background:linear-gradient(145deg,#123323,#0d2118)!important;border-color:#24543a!important;color:#f2fff6!important}
-.platform:hover,.platform.active,.btn:focus-visible,input:focus,select:focus{border-color:#35d07f!important;box-shadow:0 0 0 2px #35d07f33!important}
-input,select,textarea,.search-input-wrap{background:#071710!important;color:#f2fff6!important;border-color:#24543a!important}
-.eyebrow,.price-preview,.wallet-total,.balance-pill,.order-card a,.country-option b,.invite-heading,.referral-available{color:#55e894!important}
-.price-preview,.wallet-card,.balance-pill{border-color:#28794c!important}
-.btn{background:#153624!important;border-color:#286044!important;color:#eafff1!important}
-.order-filter.active,.tabs button.active,.bottom-nav .active,.nav .active{color:#55e894!important;border-color:#35d07f!important}
-.notice{background:#18351f!important;border-color:#5c8b43!important;color:#d8f5ad!important}
-.footer{border-color:#24543a!important;color:#a8c5b2!important}
-.status,.muted,.hint,label{color:#a8c5b2!important}
-button{accent-color:#35d07f}
+/* TrustBoost GH — Glossy Black + Emerald theme */
+:root{color-scheme:dark;--bg:#030504;--panel:#101311;--panel2:#171b18;--line:#29342d;--text:#f5fff8;--muted:#a6b4aa;--accent:#35df88;--blue:#64f0a4}
+html,body{background-color:#030504!important;color:#f5fff8!important}
+body{background-image:radial-gradient(ellipse at 8% -8%,#123b27 0,transparent 34%),radial-gradient(ellipse at 96% 42%,#092719 0,transparent 30%),linear-gradient(155deg,#020302 0%,#080b09 52%,#020403 100%)!important;background-attachment:fixed!important}
+.top,.bottom-nav{background:rgba(3,6,4,.96)!important;border-color:#1d3829!important;backdrop-filter:blur(18px)}
+.mark{background:linear-gradient(135deg,#43ee99,#0c8d4c)!important;color:#021109!important;box-shadow:0 0 22px #24d87944}
+.btn.primary,.search-button,.place-order-button{background:linear-gradient(135deg,#43e995,#13a65a)!important;color:#031109!important;border-color:#35df88!important}
+.panel,.dialog,.wallet-card,.order-card,.account-summary,.more-page,.orders-page,.invite-page,.referral-page{background:linear-gradient(145deg,rgba(25,30,26,.97),rgba(8,11,9,.98))!important;border-color:#303a33!important;box-shadow:inset 0 1px 0 #ffffff0b,0 16px 38px #0007}
+.platform{background:linear-gradient(145deg,#171c18,#090c0a)!important;border-color:#303a33!important;color:#f5fff8!important;box-shadow:inset 0 1px 0 #ffffff0a,0 8px 22px #0005}
+.platform:hover,.platform.active,.btn:focus-visible,input:focus,select:focus{border-color:#35df88!important;box-shadow:0 0 0 2px #35df8833,0 0 22px #35df8820!important}
+input,select,textarea,.search-input-wrap{background:#070a08!important;color:#f5fff8!important;border-color:#303a33!important}
+.eyebrow,.price-preview,.wallet-total,.balance-pill,.order-card a,.country-option b,.invite-heading,.referral-available{color:#52ed99!important}
+.price-preview,.wallet-card,.balance-pill{border-color:#26764a!important}
+.btn{background:linear-gradient(145deg,#202721,#101511)!important;border-color:#354239!important;color:#effff5!important}
+.order-filter.active,.tabs button.active,.bottom-nav .active,.nav .active{color:#52ed99!important;border-color:#35df88!important}
+.notice{background:#10271a!important;border-color:#28754a!important;color:#d8ffe7!important}
+.footer{border-color:#27372d!important;color:#a6b4aa!important}
+.status,.muted,.hint,label{color:#a6b4aa!important}
+button{accent-color:#35df88}
+:where(.settings-row,.setting-row,.more-row,.menu-item,.country-option){background-color:transparent!important;border-color:#303a33!important}
+:where(.balance-pill,.account-badge){background:linear-gradient(145deg,#111a14,#080b09)!important;border-color:#26764a!important}
+
 
 </style></style>
 <style>.referral-page{padding:12px 0 30px;min-height:calc(100dvh - 180px)}.referral-available{border:1px solid #352d38;background:#1b161e;border-radius:24px;padding:28px 20px;text-align:center;margin:8px 4px 28px}.referral-available>span{display:block;color:var(--muted);font-size:15px;font-weight:650}.referral-available>strong{display:block;font-size:clamp(42px,10vw,58px);font-weight:900;margin:22px 0 20px;line-height:1.1}.referral-available button{width:100%;padding:18px 12px;border-radius:17px;background:#f02bd0;color:#170a17;font-size:18px;font-weight:850}.referral-available button:disabled{opacity:.6}.referral-available p{color:var(--muted);margin:22px 0 0;font-size:14px}.referral-invite-row{width:calc(100% - 8px);margin:0 4px;display:flex;align-items:center;gap:14px;text-align:left;padding:18px 16px;border:1px solid #352d38;border-radius:22px;background:#1b161e;color:var(--text)}.referral-gift{width:58px;height:58px;display:grid;place-items:center;flex:none;border-radius:17px;background:#35102f;color:#f02bd0;font-size:29px}.referral-invite-row>span:nth-child(2){display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}.referral-invite-row strong{font-size:17px}.referral-invite-row small{font-size:13px;line-height:1.6;color:var(--muted)}.referral-invite-row>b{font-size:30px;color:var(--muted);font-weight:400}@media(max-width:600px){.referral-available{padding:25px 16px}.referral-invite-row{padding:15px 13px;gap:12px}}</style>
