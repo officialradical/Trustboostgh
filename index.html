@@ -306,7 +306,7 @@ input,select,textarea,button{max-width:100%}
 <body><div class="wrap">
 <header class="top"><div class="brand"><span class="mark">TB</span><span>TrustBoost <span style="color:var(--accent)">GH</span></span></div>
 <div class="nav"><span id="accountSummary" class="account-summary balance-pill" hidden><strong id="userLabel"></strong><strong id="headerBalance">GH₵0.00</strong></span><button class="btn" id="loginBtn" hidden>Log in</button><button class="btn primary" id="signupBtn" hidden>Create account</button></div></header>
-<div class="christmas-ribbon" aria-label="Christmas greeting"><span>🎄</span><strong>Merry Christmas</strong><span>✨</span><small>Season of giving · Grow together</small><span>🎁</span></div>
+<div class="christmas-ribbon" aria-label="Christmas greeting"><span class="xmas-icon">🎄</span><strong>Merry Christmas from TrustBoost GH!</strong><span class="xmas-icon">🎅</span><small>May your season be bright · Keep growing together</small><span class="xmas-icon">🎁</span><span class="xmas-icon">❄️</span></div>
 <main><section class="hero"><div class="eyebrow">Your social growth workspace</div><h1>Grow your presence.<br><span style="color:var(--accent)">Build with confidence.</span></h1><p>Choose a platform, select a service and submit an order request securely.</p></section>
 <div class="notice"><strong>Payment status:</strong> Orders are saved as awaiting payment. No wallet funding, payment collection or automatic service delivery is enabled until a verified payment provider and fulfilment API are configured.</div>
 <section id="platformSection" class="app-section" data-page="order"><div class="section-head"><div><h2>What do you want to grow?</h2><div class="muted">Select where you want to grow.</div></div></div><div class="grid" id="platforms">
@@ -683,32 +683,61 @@ body.signed-in img,body.signed-in input,body.signed-in select,body.signed-in but
 
 
 <style id="trustboost-christmas-theme">
-/* Seasonal decorations apply only after sign-in; the original blue signup/login screen stays unchanged. */
+/* Christmas styling is limited to signed-in pages. Keep signup/login colors and controls untouched. */
 .christmas-ribbon{display:none}
-body.signed-in .christmas-ribbon{
- display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
- margin:10px 0 14px;padding:9px 12px;border:1px solid #24764e;border-radius:14px;
- background:linear-gradient(100deg,#092719,#123c29 48%,#092719);
- color:#e9fff1;box-shadow:0 5px 18px #00a85a18;text-align:center;
+body.signed-in{
+ background:
+  radial-gradient(ellipse at 0% 0%,#0c3925 0,transparent 34%),
+  radial-gradient(ellipse at 100% 22%,#103d29 0,transparent 30%),
+  #050907!important;
 }
-body.signed-in .christmas-ribbon strong{color:#63e69b;font-size:14px;letter-spacing:.2px}
-body.signed-in .christmas-ribbon small{color:#c4e7d1;font-size:11px}
-body.signed-in .top{position:sticky}
+body.signed-in .christmas-ribbon{
+ display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+ margin:10px 0 16px;padding:12px 14px;border:1px solid #24784b;border-radius:16px;
+ background:linear-gradient(105deg,#092619,#10442c 48%,#092619);
+ color:#effff4;box-shadow:0 7px 24px #00a85a20,inset 0 1px #ffffff12;text-align:center;
+ position:relative;overflow:hidden;
+}
+body.signed-in .christmas-ribbon:before,body.signed-in .christmas-ribbon:after{
+ content:"";position:absolute;top:0;bottom:0;width:34%;pointer-events:none;opacity:.22;
+ background:radial-gradient(circle,#f5d76e 0 2px,transparent 3px) 0 0/28px 28px;
+}
+body.signed-in .christmas-ribbon:before{left:0}
+body.signed-in .christmas-ribbon:after{right:0}
+body.signed-in .christmas-ribbon strong{color:#70e6a1;font-size:15px;letter-spacing:.2px}
+body.signed-in .christmas-ribbon small{color:#d0efdc;font-size:12px}
+body.signed-in .christmas-ribbon .xmas-icon{font-size:19px;filter:drop-shadow(0 2px 5px #0008)}
+body.signed-in .top{position:sticky;z-index:20}
 body.signed-in .top:before{
  content:"";position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;
- background:repeating-linear-gradient(90deg,#2bd879 0 9px,transparent 9px 22px,#f4d35e 22px 30px,transparent 30px 44px,#e85b5b 44px 52px,transparent 52px 66px);
- opacity:.8
+ background:repeating-linear-gradient(90deg,#39dc83 0 8px,transparent 8px 19px,#f5d56b 19px 27px,transparent 27px 38px,#e86b6b 38px 46px,transparent 46px 57px);
+}
+body.signed-in .top:after{
+ content:"✦  🎄  ✦";position:absolute;right:8px;top:-7px;font-size:12px;opacity:.72;pointer-events:none;
+}
+body.signed-in .hero{position:relative}
+body.signed-in .hero:after{
+ content:"🎅  ✨  🎁";display:block;margin-top:13px;font-size:22px;letter-spacing:7px;
+ filter:drop-shadow(0 3px 8px #0008);
 }
 body.signed-in .wallet-card{position:relative;overflow:hidden}
 body.signed-in .wallet-card:after{
  content:"❄  ✦  ❄";position:absolute;right:16px;top:12px;
- color:#26975b;font-size:16px;letter-spacing:8px;opacity:.55;pointer-events:none
+ color:#55d98d;font-size:16px;letter-spacing:8px;opacity:.7;pointer-events:none
 }
-body.signed-in .wallet-card .wallet-total{color:#24b96d!important}
+body.signed-in .wallet-card .wallet-total{color:#42d887!important}
+body.signed-in .btn.primary,body.signed-in .add-funds{
+ box-shadow:0 5px 18px #19a85b24;
+}
 body.signed-in .bottom-nav button.active{color:#48dc91!important}
 @media(max-width:600px){
- body.signed-in .christmas-ribbon{margin:8px 0 12px;padding:8px 9px;gap:6px}
+ body.signed-in .christmas-ribbon{margin:8px 0 12px;padding:10px 8px;gap:6px}
  body.signed-in .christmas-ribbon small{flex-basis:100%}
+ body.signed-in .top:after{right:5px;font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.signed-in .christmas-ribbon .xmas-icon{animation:xmas-glow 3s ease-in-out infinite alternate}
+ @keyframes xmas-glow{from{filter:drop-shadow(0 0 1px #ffffff22)}to{filter:drop-shadow(0 0 7px #65e99a88)}}
 }
 </style>
 
