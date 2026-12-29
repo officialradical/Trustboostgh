@@ -155,7 +155,7 @@ body:not(.signed-in) #authModal .dialog{color:#17345a!important}
 <div class="nav"><span id="accountSummary" class="account-summary balance-pill" hidden><strong id="userLabel"></strong><strong id="headerBalance">GH₵0.00</strong></span><button class="btn" id="loginBtn" hidden>Log in</button><button class="btn primary" id="signupBtn" hidden>Create account</button></div></header>
 <main><section class="hero"><div class="eyebrow">Your social growth workspace</div><h1>Grow your presence.<br><span style="color:var(--accent)">Build with confidence.</span></h1><p>Choose a platform, select a service and submit an order request securely.</p></section>
 <div class="notice"><strong>Payment status:</strong> Orders are saved as awaiting payment. No wallet funding, payment collection or automatic service delivery is enabled until a verified payment provider and fulfilment API are configured.</div>
-<section id="platformSection" class="app-section" data-page="order"><div class="section-head"><div><h2>Choose a platform</h2><div class="muted">Select where you want to grow.</div></div></div><div class="grid" id="platforms">
+<section id="platformSection" class="app-section" data-page="order"><div class="section-head"><div><h2>What do you want to grow?</h2><div class="muted">Select where you want to grow.</div></div></div><div class="grid" id="platforms">
 <button class="platform" data-platform="TikTok"><span class="emoji">🎵</span><strong>TikTok</strong><span class="hint">Video & creator growth</span></button>
 <button class="platform" data-platform="Instagram"><span class="emoji">📸</span><strong>Instagram</strong><span class="hint">Profile & engagement</span></button>
 <button class="platform" data-platform="Facebook"><span class="emoji">ⓕ</span><strong>Facebook</strong><span class="hint">Pages & posts</span></button>
@@ -283,3 +283,20 @@ $('#ordersSearch').addEventListener('input',()=>{if(!$('#ordersSearch').value.tr
 document.querySelectorAll('.order-filter').forEach(b=>b.addEventListener('click',()=>{activeOrderFilter=b.dataset.status;document.querySelectorAll('.order-filter').forEach(x=>x.classList.toggle('active',x===b));renderOrders()}));
 $('#ordersList').addEventListener('click',e=>{if(e.target.id==='emptyPlaceOrder')showTab('order')});supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>refreshSession(session),0)});const {data:{session}}=await supabase.auth.getSession();await refreshSession(session);
 </script></body></html>
+<style>
+/* Large branded platform tiles inspired by the selected reference */
+#platforms{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#platforms .platform{min-height:0;height:auto;aspect-ratio:1/0.88;padding:22px 10px 18px;border:1px solid #352d38;border-radius:30px;background:#1b161e;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:15px;transition:transform .18s,border-color .18s,box-shadow .18s}
+#platforms .platform:hover,#platforms .platform.active{border-color:#f02bd0;box-shadow:0 0 0 2px #f02bd022;transform:translateY(-2px)}
+#platforms .platform strong{font-size:clamp(16px,3.6vw,23px);font-weight:800;margin:0;line-height:1.15}
+#platforms .brand-icon{width:clamp(62px,15vw,96px);height:clamp(62px,15vw,96px);border-radius:26px;display:grid;place-items:center;font-size:clamp(38px,9vw,60px);font-weight:900;color:white;line-height:1}
+#platforms .brand-icon.tiktok{background:#050505;text-shadow:3px 2px #ff315d,-3px -2px #21d4e8}
+#platforms .brand-icon.instagram{background:linear-gradient(135deg,#833ab4,#e1306c 55%,#f77737)}
+#platforms .brand-icon.facebook{background:#0866ff;font-family:Arial,sans-serif;font-size:clamp(54px,12vw,78px);padding-top:12px}
+#platforms .brand-icon.telegram{background:#28a8e9;font-size:clamp(39px,9vw,58px)}
+#platforms .brand-icon.youtube{background:#ff0808;font-size:clamp(38px,9vw,55px)}
+#platforms .brand-icon.whatsapp{background:#20c968;font-size:clamp(42px,10vw,60px)}
+#platforms .brand-icon.xbrand{background:#050505;font-size:clamp(39px,9vw,58px)}
+@media(max-width:600px){#platforms{gap:12px}#platforms .platform{border-radius:26px;padding:16px 6px;gap:12px}#platforms .platform strong{font-size:16px}}
+@media(max-width:360px){#platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
