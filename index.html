@@ -319,8 +319,9 @@ input,select,textarea,button{max-width:100%}
 <button class="platform" data-platform="X"><span class="brand-icon xbrand"><img src="https://cdn.simpleicons.org/x/FFFFFF" alt="X logo"></span><strong>X</strong><span class="hint">Posts & profile</span></button></div></section>
 <section class="panel app-section" id="orderPanel" data-page="order"><div class="section-head" style="margin-top:0"><div><h2>Prepare an order</h2><div class="muted">Choose your platform, service, quantity and target link to continue to secure payment.</div></div></div>
 <form id="orderForm" class="formgrid">
-<div class="field"><label for="platform">Platform</label><select id="platform" required><option value="">Select platform</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>Telegram</option><option>YouTube</option><option>WhatsApp</option><option>X</option></select></div>
-<div class="field"><label for="service">Service</label><select id="service" required><option value="">Select service</option><option>Followers / subscribers</option><option>Likes / reactions</option><option>Views</option><option>Shares</option><option>Saves</option></select></div>
+<div class="field full"><label for="platform">Platform</label><select id="platform" required><option value="">Select platform</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>Telegram</option><option>YouTube</option><option>WhatsApp</option><option>X</option></select></div>
+<div class="field full"><label for="category">Category</label><select id="category" required><option value="">Select category</option><option value="Followers">Followers & subscribers</option><option value="Engagement">Likes & reactions</option><option value="Video">Views</option></select></div>
+<div class="field full"><label for="service">Service</label><select id="service" required disabled><option value="">Select category first</option></select></div>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="1000000" placeholder="e.g. 1000" required></div><div class="field full price-preview" id="pricePreview" aria-live="polite"><span class="price-caption">Estimated total</span><strong id="estimatedPrice">Select a priced service</strong><small id="priceBreakdown">Your price will appear here when you choose a service and quantity.</small></div>
 <div class="field"><label for="link">Target link</label><input id="link" type="url" placeholder="https://…" required></div>
 <div class="field full"><button class="btn primary" type="submit" id="orderSubmit">Submit order request</button><div id="orderStatus" class="status" role="status">Orders are saved securely with an awaiting-payment status.</div></div></form></section>
@@ -422,7 +423,7 @@ const money=n=>'GH₵'+Number(n).toLocaleString('en-GH',{minimumFractionDigits:2
 function refreshOrderPrice(){
  const platform=$('#platform').value,service=$('#service').value,qty=Number($('#quantity').value);
  const rate=ORDER_PRICES[platform]?.[service],box=$('#pricePreview');
- if(!rate){$('#estimatedPrice').textContent='Price unavailable';$('#priceBreakdown').textContent='This service is not priced yet. Choose TikTok, Instagram or YouTube and a listed service.';box.classList.add('unavailable');$('#orderSubmit').disabled=true;return}
+ if(!rate){$('#estimatedPrice').textContent='Price unavailable';$('#priceBreakdown').textContent='Choose a platform, category and available service.';box.classList.add('unavailable');$('#orderSubmit').disabled=true;return}
  box.classList.remove('unavailable');
  if(!Number.isInteger(qty)||qty<(ORDER_MINIMUMS[platform]?.[service]||1)){$('#estimatedPrice').textContent='Enter quantity';$('#priceBreakdown').textContent='Minimum quantity: '+(ORDER_MINIMUMS[platform]?.[service]||1).toLocaleString('en-GH')+' · Rate: '+money(rate)+' per unit';$('#orderSubmit').disabled=true;return}
  const total=Math.round(rate*qty*100)/100;
@@ -430,14 +431,17 @@ function refreshOrderPrice(){
  $('#priceBreakdown').textContent=money(rate)+' per unit × '+qty.toLocaleString('en-GH')+' units';
  $('#orderSubmit').disabled=false;
 }
+const CATEGORY_SERVICES={Followers:['Followers / subscribers'],Engagement:['Likes / reactions'],Video:['Views']};
 function updateServiceOptions(){
- const platform=$('#platform').value,select=$('#service'),previous=select.value,services=ORDER_PRICES[platform]||{};
+ const platform=$('#platform').value,category=$('#category').value,select=$('#service'),previous=select.value,services=ORDER_PRICES[platform]||{},allowed=CATEGORY_SERVICES[category]||[];
  select.innerHTML='<option value="">Select service</option>';
- Object.keys(services).forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;select.appendChild(option)});
- if(services[previous])select.value=previous;
+ allowed.filter(name=>services[name]).forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;select.appendChild(option)});
+ select.disabled=!platform||!category||!select.options.length;
+ if(allowed.includes(previous)&&services[previous])select.value=previous;
  refreshOrderPrice();
 }
-$('#platform').addEventListener('change',updateServiceOptions);
+$('#platform').addEventListener('change',()=>{ $('#category').value=''; updateServiceOptions(); });
+$('#category').addEventListener('change',updateServiceOptions);
 $('#service').addEventListener('change',refreshOrderPrice);
 $('#quantity').addEventListener('input',refreshOrderPrice);
 updateServiceOptions();
@@ -744,3 +748,17 @@ body.signed-in .bottom-nav button.active{color:#48dc91!important}
 </body>
 </body>
 </html>
+
+<style>
+/* Stack platform choices and order fields vertically for mobile clarity */
+#platforms{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#platforms .platform{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:12px;min-height:76px;padding:12px 15px}
+#platforms .platform .brand-icon{grid-row:1/3;width:42px;height:42px;display:grid;place-items:center}
+#platforms .platform .brand-icon img{width:25px;height:25px;object-fit:contain}
+#platforms .platform strong{margin:0;align-self:end}
+#platforms .platform .hint{align-self:start}
+#orderForm.formgrid{grid-template-columns:minmax(0,1fr)}
+#orderForm .field{grid-column:1/-1}
+#orderForm select:disabled{opacity:.65;cursor:not-allowed}
+@media(min-width:700px){#platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
