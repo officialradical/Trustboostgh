@@ -355,10 +355,22 @@ $('#orderForm').addEventListener('submit',async e=>{
    await loadProfile(user);await loadOrders();
   }
  }catch(err){
-  const message=err?.context?.body?.error||err.message||'Please try again.';
-  if(/insufficient|not enough|low balance|wallet balance/i.test(message)){
-   $('#orderStatus').innerHTML='Your wallet balance is too low for this order. Please deposit money into your wallet, then try again. <button type="button" class="btn primary" id="insufficientBalanceDeposit" style="margin-top:12px">＋ Deposit money</button>';
+  let payload=null;
+  try{
+   const response=err?.context;
+   if(response&&typeof response.clone==='function')payload=await response.clone().json();
+   else if(typeof response?.body==='string')payload=JSON.parse(response.body);
+   else if(response?.body&&typeof response.body==='object')payload=response.body;
+  }catch(_){}
+  const message=String(payload?.error||err?.message||'Please try again.');
+  const insufficient=Number(err?.context?.status)===402||/insufficient|not enough|low balance|wallet balance/i.test(message);
+  if(insufficient){
    await loadProfile(user);
+   const balance=Number(payload?.balance??$('#headerBalance').textContent.replace(/[^0-9.]/g,'')??0);
+   const required=Number(payload?.required||0);
+   const shortfall=Math.max(0,required-balance);
+   $('#orderStatus').innerHTML='Insufficient wallet balance. '+(required?'This order costs GH₵'+required.toFixed(2)+'. ':'')+'Your available balance is GH₵'+balance.toFixed(2)+(shortfall?' — please deposit at least GH₵'+shortfall.toFixed(2)+' to continue.':'')+'<br><button type="button" class="btn primary" id="insufficientBalanceDeposit" style="margin-top:12px">＋ Deposit money</button>';
+   $('#insufficientBalanceDeposit').onclick=()=>openWalletTopup();
   }else{
    $('#orderStatus').textContent=message;
    if(message.toLowerCase().includes('wallet')||message.toLowerCase().includes('balance'))await loadProfile(user);
