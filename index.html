@@ -818,4 +818,29 @@ body.signed-in .panel{padding:20px 18px}
  body.signed-in #orderForm.formgrid{gap:10px!important}
  body.signed-in #orderForm input,body.signed-in #orderForm select{font-size:14px}
 }
+
+/* TrustBoost GH — electric-blue side background */
+:root{--bg:#030817;--panel:#081426;--panel2:#0b1a2e;--line:#1b3555;--blue:#159cff}
+body{
+  background:
+    radial-gradient(ellipse 22% 42% at -5% 34%,rgba(0,116,255,.34),transparent 75%),
+    radial-gradient(ellipse 20% 38% at 105% 62%,rgba(0,132,255,.32),transparent 76%),
+    radial-gradient(ellipse 24% 22% at 0% 82%,rgba(0,75,220,.2),transparent 78%),
+    radial-gradient(ellipse 24% 22% at 100% 18%,rgba(0,75,220,.2),transparent 78%),
+    #030817 !important;
+  background-attachment:fixed !important;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(122deg,transparent 0 10%,rgba(0,120,255,.16) 10.2%,transparent 10.8% 100%),
+    linear-gradient(302deg,transparent 0 12%,rgba(0,153,255,.13) 12.2%,transparent 12.8% 100%);
+  opacity:.75;
+}
+.wrap{position:relative;z-index:1}
+.top{background:rgba(3,8,23,.92)!important;border-bottom-color:#183454!important}
+.panel,.platform,.dialog{background-color:rgba(7,18,34,.94)!important;border-color:#1c3553!important}
+input,select{background:#030b18!important;border-color:#203a5a!important}
+.btn.primary{background:linear-gradient(100deg,#00aaff,#075cff)!important;color:#fff!important}
+
 </style>
