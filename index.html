@@ -565,7 +565,29 @@ document.addEventListener('submit',async function(e){
  }catch(err){if(status)status.textContent=err?.message||'Login failed. Check your Gmail and password.';}
  finally{if(btn)btn.disabled=false;}
 },true);
-</script></body></html>
+</script>
+<style id="trustboost-auth-original-blue">
+/* Keep the original blue-and-white signup experience separate from the signed-in emerald theme. */
+body:not(.signed-in){background:radial-gradient(ellipse at 95% 0%,#087dff 0%,transparent 35%),linear-gradient(145deg,#061bb7 0%,#0636dc 52%,#087ff5 100%)!important;color:#fff!important}
+body:not(.signed-in)::before{background:radial-gradient(circle at 8% 28%,#ffffffaa 0 3px,transparent 4px),radial-gradient(circle at 88% 39%,#ffffff99 0 5px,transparent 6px),radial-gradient(circle at 22% 76%,#ffffff88 0 4px,transparent 5px),radial-gradient(ellipse at 100% 0%,#00c9ff88 0%,transparent 28%)!important}
+body:not(.signed-in) #authModal .dialog{background:#fff!important;color:#17345a!important;border:0!important;box-shadow:0 18px 50px #001b7540!important}
+body:not(.signed-in) .auth-welcome{color:#12345b!important}
+body:not(.signed-in) .auth-welcome:before{color:#073dbd!important}
+body:not(.signed-in) .auth-welcome-kicker{color:#0751d8!important}
+body:not(.signed-in) .auth-welcome>p:last-child{color:#38516e!important}
+body:not(.signed-in) #authModal .tabs{background:#dceeff!important}
+body:not(.signed-in) #authModal .tabs .btn{background:transparent!important;color:#0641ba!important;border:0!important}
+body:not(.signed-in) #authModal .tabs .btn.primary{background:#0751f2!important;color:#fff!important;box-shadow:0 5px 12px #0751f233!important}
+body:not(.signed-in) #authModal #authForm label{color:#36536a!important}
+body:not(.signed-in) #authModal #authForm input{background:#dff2ff!important;color:#102f60!important;border:1px solid #dff2ff!important}
+body:not(.signed-in) #authModal #authForm input::placeholder{color:#173c68!important;opacity:1!important}
+body:not(.signed-in) #authModal #authSubmit{background:linear-gradient(90deg,#0752f4,#087bf4)!important;color:#fff!important;border:0!important}
+body:not(.signed-in) #authModal #resendConfirm{background:#edf6ff!important;color:#17416d!important}
+body:not(.signed-in) #authModal #authStatus{color:#536b85!important}
+body:not(.signed-in) #authModal .dialog .hint{color:#60798b!important}
+</style>
+
+</body></html>
 <style>
 /* Large branded platform tiles inspired by the selected reference */
 #platforms{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
