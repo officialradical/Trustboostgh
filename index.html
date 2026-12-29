@@ -766,10 +766,54 @@ body.signed-in .bottom-nav button.active{color:#48dc91!important}
 </body>
 
 <a id="trustboostHelp" href="https://wa.me/233547712495?text=Hello%20TrustBoost%20GH%20Help%20Centre%2C%20I%20need%20help." target="_blank" rel="noopener noreferrer" aria-label="Chat with TrustBoost GH Help Centre on WhatsApp" title="Help Centre">
-  <span aria-hidden="true">?</span>
+  <img src="https://cdn.simpleicons.org/whatsapp/052313" alt="" aria-hidden="true">
   <small>Help</small>
 </a>
 </body>
+<style id="trustboost-draggable-whatsapp-help">
+#trustboostHelp{right:16px!important;bottom:calc(18px + env(safe-area-inset-bottom))!important;touch-action:none!important;cursor:grab!important;user-select:none!important}
+#trustboostHelp img{width:29px!important;height:29px!important;display:block!important;object-fit:contain!important}
+#trustboostHelp.dragging{cursor:grabbing!important;transition:none!important}
+</style>
+<script id="trustboost-draggable-help-script">
+(()=>{
+ const help=document.getElementById('trustboostHelp');
+ if(!help||help.dataset.dragReady)return;
+ help.dataset.dragReady='1';
+ let startX=0,startY=0,originX=0,originY=0,moved=false,dragging=false;
+ let saved=null;try{saved=JSON.parse(localStorage.getItem('trustboostHelpPosition')||'null')}catch(_){}
+ if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){
+  help.style.left=Math.max(0,Math.min(innerWidth-help.offsetWidth,saved.x))+'px';
+  help.style.top=Math.max(0,Math.min(innerHeight-help.offsetHeight,saved.y))+'px';
+  help.style.right='auto';help.style.bottom='auto';
+ }
+ help.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  const r=help.getBoundingClientRect();startX=e.clientX;startY=e.clientY;originX=r.left;originY=r.top;moved=false;dragging=true;
+  help.classList.add('dragging');help.setPointerCapture(e.pointerId);
+ });
+ help.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const dx=e.clientX-startX,dy=e.clientY-startY;
+  if(Math.abs(dx)>4||Math.abs(dy)>4)moved=true;
+  if(!moved)return;
+  help.style.left=Math.max(0,Math.min(innerWidth-help.offsetWidth,originX+dx))+'px';
+  help.style.top=Math.max(0,Math.min(innerHeight-help.offsetHeight,originY+dy))+'px';
+  help.style.right='auto';help.style.bottom='auto';
+ });
+ const finish=()=>{
+  if(!dragging)return;dragging=false;help.classList.remove('dragging');
+  if(moved){const r=help.getBoundingClientRect();try{localStorage.setItem('trustboostHelpPosition',JSON.stringify({x:r.left,y:r.top}))}catch(_){}}
+ };
+ help.addEventListener('pointerup',finish);help.addEventListener('pointercancel',finish);
+ help.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false}},true);
+ addEventListener('resize',()=>{
+  if(!help.style.left)return;const r=help.getBoundingClientRect();
+  help.style.left=Math.max(0,Math.min(innerWidth-help.offsetWidth,r.left))+'px';
+  help.style.top=Math.max(0,Math.min(innerHeight-help.offsetHeight,r.top))+'px';
+ });
+})();
+</script>
 </html>
 
 <style id="trustboost-reference-layout">
