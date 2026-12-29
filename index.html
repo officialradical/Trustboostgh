@@ -306,6 +306,7 @@ input,select,textarea,button{max-width:100%}
 <body><div class="wrap">
 <header class="top"><div class="brand"><span class="mark">TB</span><span>TrustBoost <span style="color:var(--accent)">GH</span></span></div>
 <div class="nav"><span id="accountSummary" class="account-summary balance-pill" hidden><strong id="userLabel"></strong><strong id="headerBalance">GH₵0.00</strong></span><button class="btn" id="loginBtn" hidden>Log in</button><button class="btn primary" id="signupBtn" hidden>Create account</button></div></header>
+<div class="christmas-ribbon" aria-label="Christmas greeting"><span>🎄</span><strong>Merry Christmas</strong><span>✨</span><small>Season of giving · Grow together</small><span>🎁</span></div>
 <main><section class="hero"><div class="eyebrow">Your social growth workspace</div><h1>Grow your presence.<br><span style="color:var(--accent)">Build with confidence.</span></h1><p>Choose a platform, select a service and submit an order request securely.</p></section>
 <div class="notice"><strong>Payment status:</strong> Orders are saved as awaiting payment. No wallet funding, payment collection or automatic service delivery is enabled until a verified payment provider and fulfilment API are configured.</div>
 <section id="platformSection" class="app-section" data-page="order"><div class="section-head"><div><h2>What do you want to grow?</h2><div class="muted">Select where you want to grow.</div></div></div><div class="grid" id="platforms">
@@ -677,6 +678,37 @@ body.signed-in img,body.signed-in input,body.signed-in select,body.signed-in but
  body.signed-in .wrap{width:100%;padding-left:12px;padding-right:12px}
  body.signed-in .top{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px;width:calc(100% + 24px)}
  body.signed-in .account-summary{flex-shrink:0}
+}
+</style>
+
+
+<style id="trustboost-christmas-theme">
+/* Seasonal decorations apply only after sign-in; the original blue signup/login screen stays unchanged. */
+.christmas-ribbon{display:none}
+body.signed-in .christmas-ribbon{
+ display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
+ margin:10px 0 14px;padding:9px 12px;border:1px solid #24764e;border-radius:14px;
+ background:linear-gradient(100deg,#092719,#123c29 48%,#092719);
+ color:#e9fff1;box-shadow:0 5px 18px #00a85a18;text-align:center;
+}
+body.signed-in .christmas-ribbon strong{color:#63e69b;font-size:14px;letter-spacing:.2px}
+body.signed-in .christmas-ribbon small{color:#c4e7d1;font-size:11px}
+body.signed-in .top{position:sticky}
+body.signed-in .top:before{
+ content:"";position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;
+ background:repeating-linear-gradient(90deg,#2bd879 0 9px,transparent 9px 22px,#f4d35e 22px 30px,transparent 30px 44px,#e85b5b 44px 52px,transparent 52px 66px);
+ opacity:.8
+}
+body.signed-in .wallet-card{position:relative;overflow:hidden}
+body.signed-in .wallet-card:after{
+ content:"❄  ✦  ❄";position:absolute;right:16px;top:12px;
+ color:#26975b;font-size:16px;letter-spacing:8px;opacity:.55;pointer-events:none
+}
+body.signed-in .wallet-card .wallet-total{color:#24b96d!important}
+body.signed-in .bottom-nav button.active{color:#48dc91!important}
+@media(max-width:600px){
+ body.signed-in .christmas-ribbon{margin:8px 0 12px;padding:8px 9px;gap:6px}
+ body.signed-in .christmas-ribbon small{flex-basis:100%}
 }
 </style>
 
