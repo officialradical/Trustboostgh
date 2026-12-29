@@ -58,7 +58,8 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname.startsWith('/api/')) return send(res, 404, { error: 'API route not found.' });
 
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'Method not allowed.' });
-  let requested = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+  const routePath = (url.pathname === '/admin' || url.pathname === '/admin/') ? '/admin.html' : url.pathname;
+  let requested = decodeURIComponent(routePath === '/' ? '/index.html' : routePath);
   const file = path.resolve(ROOT, '.' + requested);
   if (file !== ROOT && !file.startsWith(ROOT + path.sep)) return send(res, 403, { error: 'Forbidden.' });
   fs.stat(file, (err, stat) => {
