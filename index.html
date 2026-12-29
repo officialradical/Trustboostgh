@@ -758,34 +758,64 @@ body.signed-in .bottom-nav button.active{color:#48dc91!important}
 </body>
 </html>
 
-<style>
-/* Stack platform choices and order fields vertically for mobile clarity */
-#platforms{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-#platforms .platform{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:12px;min-height:76px;padding:12px 15px}
-#platforms .platform .brand-icon{grid-row:1/3;width:42px;height:42px;display:grid;place-items:center}
-#platforms .platform .brand-icon img{width:25px;height:25px;object-fit:contain}
-#platforms .platform strong{margin:0;align-self:end}
-#platforms .platform .hint{align-self:start}
-#orderForm.formgrid{grid-template-columns:minmax(0,1fr)}
-#orderForm .field{grid-column:1/-1}
-#orderForm select:disabled{opacity:.65;cursor:not-allowed}
-@media(min-width:700px){#platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+<style id="trustboost-reference-layout">
+/* Match the compact TrustBoost mobile layout in the supplied reference. */
+body.signed-in #platforms{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:10px!important;
+}
+body.signed-in #platforms .platform{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:8px!important;
+ width:100%!important;
+ aspect-ratio:1.12/1!important;
+ height:auto!important;
+ min-height:0!important;
+ padding:12px 5px!important;
+ border-radius:22px!important;
+ text-align:center!important;
+ background:#1b161e!important;
+ border:1px solid #352d38!important;
+}
+body.signed-in #platforms .platform.active{border-color:#f02bd0!important}
+body.signed-in #platforms .brand-icon{
+ display:grid!important;
+ place-items:center!important;
+ width:clamp(48px,17vw,72px)!important;
+ height:clamp(48px,17vw,72px)!important;
+ border-radius:20px!important;
+ flex:none!important;
+}
+body.signed-in #platforms .brand-icon img{
+ width:68%!important;height:68%!important;object-fit:contain!important
+}
+body.signed-in #platforms .platform strong{
+ display:block!important;
+ margin:0!important;
+ font-size:clamp(12px,4vw,17px)!important;
+ line-height:1.2!important;
+ font-weight:850!important;
+ text-align:center!important;
+}
+body.signed-in #platforms .platform .hint{display:none!important}
+body.signed-in #orderForm.formgrid{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:14px!important;
+}
+body.signed-in #orderForm .field{grid-column:auto!important;min-width:0}
+body.signed-in #orderForm .field.full{grid-column:1/-1!important}
+body.signed-in #orderForm input,
+body.signed-in #orderForm select{min-width:0;width:100%;min-height:52px;font-size:16px}
+body.signed-in .panel{padding:20px 18px}
+@media(max-width:380px){
+ body.signed-in #platforms{gap:7px!important}
+ body.signed-in #platforms .platform{border-radius:17px!important;padding:8px 3px!important}
+ body.signed-in #orderForm.formgrid{gap:10px!important}
+ body.signed-in #orderForm input,body.signed-in #orderForm select{font-size:14px}
+}
 </style>
-
-<style>
-/* Restore the original compact platform picker tiles */
-#platforms{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
-#platforms .platform{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:100%!important;height:104px!important;min-height:104px!important;padding:9px 5px!important;border-radius:16px!important;text-align:center!important}
-#platforms .brand-icon{width:42px!important;height:42px!important;border-radius:13px!important;box-shadow:none!important}
-#platforms .brand-icon img{width:25px!important;height:25px!important}
-#platforms .platform strong{display:block!important;font-size:12px!important;line-height:1.2!important;margin:0!important}
-#platforms .platform .hint{display:none!important}
-@media(max-width:360px){#platforms{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-</style>
-
-<style>
-#orderForm #category{width:100%;min-height:52px}
-#orderForm #category option{padding:12px}
-#orderForm .field.full:has(#category){margin-top:2px}
-</style>
-<style id="hide-internal-service-field">#serviceField{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}#serviceField *{display:none!important}</style>
