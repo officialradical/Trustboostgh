@@ -321,7 +321,7 @@ input,select,textarea,button{max-width:100%}
 <form id="orderForm" class="formgrid">
 <div class="field full"><label for="platform">Platform</label><select id="platform" required><option value="">Select platform</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>Telegram</option><option>YouTube</option><option>WhatsApp</option><option>X</option></select></div>
 <div class="field full"><label for="category">Category</label><select id="category" required><option value="">Select category</option><option value="Followers">Followers</option><option value="Likes">Likes</option><option value="Views">Views</option><option value="Save">Save</option><option value="Share">Share</option></select></div>
-<div class="field full" hidden aria-hidden="true"><label for="service">Service</label><select id="service"><option value="">Select category first</option></select></div>
+<div id="serviceField" class="field full" style="display:none!important" aria-hidden="true"><select id="service" tabindex="-1"><option value="">Select category first</option></select></div>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="1000000" placeholder="e.g. 1000" required></div><div class="field full price-preview" id="pricePreview" aria-live="polite"><span class="price-caption">Estimated total</span><strong id="estimatedPrice">Select a priced service</strong><small id="priceBreakdown">Your price will appear here when you choose a service and quantity.</small></div>
 <div class="field"><label for="link">Target link</label><input id="link" type="url" placeholder="https://…" required></div>
 <div class="field full"><button class="btn primary" type="submit" id="orderSubmit">Submit order request</button><div id="orderStatus" class="status" role="status">Orders are saved securely with an awaiting-payment status.</div></div></form></section>
@@ -780,3 +780,4 @@ body.signed-in .bottom-nav button.active{color:#48dc91!important}
 #orderForm #category option{padding:12px}
 #orderForm .field.full:has(#category){margin-top:2px}
 </style>
+<style id="hide-internal-service-field">#serviceField{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}#serviceField *{display:none!important}</style>
