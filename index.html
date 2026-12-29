@@ -173,6 +173,7 @@ body:not(.signed-in) #authModal .dialog{color:#17345a!important}
 .invite-note{text-align:center;color:var(--muted);font-size:12px;line-height:1.6;padding:12px 16px}
 @media(max-width:420px){.invite-hero{padding:20px 15px;border-radius:23px}.invite-stats{gap:7px;padding:9px}.invite-stat{padding:12px 8px}.invite-stat small{font-size:10px}}
 </style></style>
+<style>.referral-page{padding:12px 0 30px;min-height:calc(100dvh - 180px)}.referral-available{border:1px solid #352d38;background:#1b161e;border-radius:24px;padding:28px 20px;text-align:center;margin:8px 4px 28px}.referral-available>span{display:block;color:var(--muted);font-size:15px;font-weight:650}.referral-available>strong{display:block;font-size:clamp(42px,10vw,58px);font-weight:900;margin:22px 0 20px;line-height:1.1}.referral-available button{width:100%;padding:18px 12px;border-radius:17px;background:#f02bd0;color:#170a17;font-size:18px;font-weight:850}.referral-available button:disabled{opacity:.6}.referral-available p{color:var(--muted);margin:22px 0 0;font-size:14px}.referral-invite-row{width:calc(100% - 8px);margin:0 4px;display:flex;align-items:center;gap:14px;text-align:left;padding:18px 16px;border:1px solid #352d38;border-radius:22px;background:#1b161e;color:var(--text)}.referral-gift{width:58px;height:58px;display:grid;place-items:center;flex:none;border-radius:17px;background:#35102f;color:#f02bd0;font-size:29px}.referral-invite-row>span:nth-child(2){display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}.referral-invite-row strong{font-size:17px}.referral-invite-row small{font-size:13px;line-height:1.6;color:var(--muted)}.referral-invite-row>b{font-size:30px;color:var(--muted);font-weight:400}@media(max-width:600px){.referral-available{padding:25px 16px}.referral-invite-row{padding:15px 13px;gap:12px}}</style>
 </head>
 <body><div class="wrap">
 <header class="top"><div class="brand"><span class="mark">TB</span><span>TrustBoost <span style="color:var(--accent)">GH</span></span></div>
@@ -246,6 +247,12 @@ body:not(.signed-in) #authModal .dialog{color:#17345a!important}
   </div>
   <p class="invite-note">Referral counts update when a friend creates an account using your link. Rewards are not enabled yet, so no earnings are promised or credited.</p>
 </section>
+<section id="referralPage" class="app-section referral-page" data-page="referral" hidden>
+ <div class="invite-heading"><button class="invite-back" id="referralBack" type="button" aria-label="Back">‹</button><h1>Referral earnings</h1></div>
+ <div class="referral-available"><span>Available to move</span><strong id="referralAvailable">GH₵0.00</strong><button id="moveReferralBalance" type="button" disabled>Move to my balance</button><p id="referralMoveNote">Earn when friends you invite top up.</p></div>
+ <button class="referral-invite-row" id="referralInviteFriends" type="button"><span class="referral-gift">♔</span><span><strong>Invite friends</strong><small>Get rewards when friends you invite top up on TrustBoost GH.</small></span><b>›</b></button>
+ <p class="invite-note">Your referral earnings and transfers will appear here once verified referral rewards are enabled.</p>
+</section>
 <div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="dialog"><button class="close" id="settingsClose" aria-label="Close">×</button><h2 id="settingsTitle">Account</h2><div id="settingsBody"></div><p class="hint" id="settingsStatus" role="status" aria-live="polite"></p></div></div></main><footer class="footer">© <span id="year"></span> TrustBoost GH · Prices and GH₵ payments will be enabled after provider configuration.</footer></div>
 <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
 <button type="button" data-tab="order" class="active"><span class="nav-icon">＋</span><span>Order</span></button>
@@ -303,7 +310,7 @@ $('#service').addEventListener('change',refreshOrderPrice);
 $('#quantity').addEventListener('input',refreshOrderPrice);
 updateServiceOptions();
 $('#orderForm').addEventListener('submit',async e=>{e.preventDefault();const {data:{user}}=await supabase.auth.getUser();if(!user){$('#orderStatus').textContent='Please log in or create an account first.';showAuth('login');return}const platform=$('#platform').value,service=$('#service').value,quantity=Number($('#quantity').value),target_url=$('#link').value.trim();if(!platform||!service||!ORDER_PRICES[platform]?.[service]||!Number.isInteger(quantity)||quantity<1||quantity>1000000||!/^https?:\/\//i.test(target_url)){ $('#orderStatus').textContent='Choose a priced service, enter a valid quantity and provide a valid http or https link.';return}const btn=$('#orderSubmit');btn.disabled=true;$('#orderStatus').textContent='Saving your order…';try{const {error}=await supabase.from('orders').insert({user_id:user.id,platform,service,quantity,target_url,status:'awaiting_payment',amount:Math.round(ORDER_PRICES[platform][service]*quantity*100)/100,currency:'GHS'});if(error)throw error;$('#orderStatus').textContent='Order request saved. It is awaiting payment; no payment has been collected.';e.target.reset();document.querySelectorAll('.platform').forEach(x=>x.classList.remove('active'));await loadOrders()}catch(err){$('#orderStatus').textContent='Could not save order: '+(err.message||'Please try again.')}finally{btn.disabled=false}});
-let activeTab='order';function showTab(tab){if((tab==='wallet'||tab==='orders'||tab==='more')&&!document.body.classList.contains('signed-in')){showAuth('login');return}activeTab=tab;document.querySelectorAll('[data-page]').forEach(el=>{el.hidden=el.dataset.page!==tab});document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='more')syncMoreProfile();if(tab==='orders')loadOrders();if(tab==='invite')loadInvitePage();window.scrollTo({top:0,behavior:'smooth'})}
+let activeTab='order';function showTab(tab){if((tab==='wallet'||tab==='orders'||tab==='more')&&!document.body.classList.contains('signed-in')){showAuth('login');return}activeTab=tab;document.querySelectorAll('[data-page]').forEach(el=>{el.hidden=el.dataset.page!==tab});document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='more')syncMoreProfile();if(tab==='orders')loadOrders();if(tab==='invite')loadInvitePage();if(tab==='referral')loadReferralPage();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('#bottomNav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));$('#addMoneyBtn').onclick=$('#activityAddBtn').onclick=()=>alert('Wallet funding is not available yet.');$('#inviteBtn').onclick=()=>{const share=window.location.origin;if(navigator.share)navigator.share({title:'TrustBoost GH',text:'Join me on TrustBoost GH',url:share}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(share).then(()=>alert('Website link copied.'))};$('#moreLogoutBtn').onclick=doLogout;
 function openSettings(title,html){$('#settingsTitle').textContent=title;$('#settingsBody').innerHTML=html;$('#settingsStatus').textContent='';$('#settingsModal').classList.add('open')}
 function closeSettings(){$('#settingsModal').classList.remove('open')}
@@ -314,6 +321,10 @@ $('#countrySetting').onclick=()=>openSettings('Country & currency','<p>TrustBoos
 $('#inviteSetting').onclick=()=>showTab('invite');
 $('#inviteBtn').onclick=()=>showTab('invite');
 $('#inviteBack').onclick=()=>showTab('more');
+$('#referralBack').onclick=()=>showTab('wallet');
+$('#referralInviteFriends').onclick=()=>showTab('invite');
+async function loadReferralPage(){const {data:{user}}=await supabase.auth.getUser();if(!user){showAuth('login');return}$('#referralAvailable').textContent='GH₵0.00';$('#moveReferralBalance').disabled=true;$('#referralMoveNote').textContent='Referral rewards are not enabled yet. No earnings are available to transfer.';}
+$('#moveReferralBalance').onclick=()=>{if($('#moveReferralBalance').disabled)return;};
 let currentInviteUrl='';
 async function loadInvitePage(){
  const {data:{user}}=await supabase.auth.getUser();
@@ -336,7 +347,7 @@ $('#copyInvite').onclick=copyInviteLink;
 $('#shareWhatsApp').onclick=()=>{if(!currentInviteUrl){loadInvitePage();return}const msg='Join me on TrustBoost GH and grow your social media presence: '+currentInviteUrl;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer')};
 $('#shareInvite').onclick=async()=>{if(!currentInviteUrl){await loadInvitePage();if(!currentInviteUrl)return}const shareData={title:'TrustBoost GH',text:'Join me on TrustBoost GH and grow your social media presence.',url:currentInviteUrl};try{if(navigator.share)await navigator.share(shareData);else await copyInviteLink()}catch(e){if(e?.name!=='AbortError')$('#inviteFeedback').textContent='Unable to open sharing on this device. Use Copy instead.'}};
 
-$('#referralSetting').onclick=()=>openSettings('Referral earnings','<p>Your referral earnings are currently GH₵0.</p><p class="muted">Referral tracking and rewards have not been activated yet.</p>');
+$('#referralSetting').onclick=()=>showTab('referral');
 $('#numbersSetting').onclick=()=>openSettings('Numbers & emails','<p>This service is not available yet. We will show it here when it is ready.</p>');
 $('#apiSetting').onclick=()=>openSettings('Reseller API','<p>Reseller API access is not enabled yet. API keys and order automation will appear here after the reseller service is configured securely.</p>');
 $('#appSetting').onclick=async()=>{if(window.__installPrompt){window.__installPrompt.prompt();await window.__installPrompt.userChoice;window.__installPrompt=null;return}openSettings('Get the app','<p><strong>On iPhone:</strong> Open this site in Safari, tap Share, then choose “Add to Home Screen”.</p><p><strong>On Android:</strong> Open the browser menu and choose “Install app” or “Add to Home screen”, if available.</p>')};
