@@ -226,6 +226,18 @@ button{accent-color:#35df88}
 .wallet-card .add-funds{background:#f02bd0!important;color:#170a17!important}
 .wallet-card .wallet-footnote{color:#766b78!important}
 </style>
+
+<style id="trustboost-layout-and-cleanup">
+/* Keep every signed-in page inside the phone viewport and prevent sideways page drift. */
+html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+body{min-width:0!important}
+.wrap{width:100%;max-width:760px;min-width:0;margin-left:auto;margin-right:auto}
+.wrap>*{min-width:0;max-width:100%}
+.app-section,.panel,.wallet-card,.orders-page,.more-page,.referral-page,.settings-group,.settings-group>*{min-width:0;max-width:100%}
+img,video,iframe,svg,canvas{max-width:100%}
+input,select,textarea,button{max-width:100%}
+.order,.wallet-activity-row,.setting-row,.referral-invite-row{min-width:0;max-width:100%;overflow-wrap:anywhere}
+</style>
 </head>
 <body><div class="wrap">
 <header class="top"><div class="brand"><span class="mark">TB</span><span>TrustBoost <span style="color:var(--accent)">GH</span></span></div>
@@ -622,19 +634,3 @@ body:not(.signed-in) #authModal .dialog .hint{color:#60798b!important}
 .account-summary #headerBalance{color:#f2fff6!important}
 .top{background:#091b12!important}
 </style>
-
-
-/* Preserve the original blue-and-white signup/login screen; site theme applies after sign-in only */
-body:not(.signed-in){background:#071b2a!important;background-image:linear-gradient(145deg,#073b73 0%,#0758d8 48%,#0b9de8 100%)!important;color:#18384c!important}
-body:not(.signed-in) #authModal{background:linear-gradient(145deg,#073b73 0%,#0758d8 48%,#0b9de8 100%)!important}
-body:not(.signed-in) #authModal .dialog{background:#fff!important;color:#233e55!important;border:0!important;box-shadow:0 18px 45px #002c6533!important}
-body:not(.signed-in) .auth-welcome{color:#fff!important}
-body:not(.signed-in) .auth-welcome:before{color:#fff!important}
-body:not(.signed-in) .auth-welcome-kicker{color:#d9f4ff!important}
-body:not(.signed-in) .auth-welcome>p:last-child{color:#e2f4ff!important}
-body:not(.signed-in) #authForm label{color:#36536a!important}
-body:not(.signed-in) #authForm input{background:#e5f5fa!important;border:1px solid #d5edf7!important;color:#18384c!important}
-body:not(.signed-in) #authForm input::placeholder{color:#7b9aaa!important}
-body:not(.signed-in) .tabs .btn.primary,body:not(.signed-in) #authSubmit{background:#1257e8!important;color:#fff!important;border:0!important}
-body:not(.signed-in) .tabs .btn:not(.primary){background:#fff!important;color:#173b54!important;border:1px solid #d9eaf2!important}
-body:not(.signed-in) #authStatus{color:#536c7d!important}
