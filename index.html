@@ -764,6 +764,11 @@ body.signed-in .bottom-nav button.active{color:#48dc91!important}
 </style>
 
 </body>
+
+<a id="trustboostHelp" href="https://wa.me/233547712495?text=Hello%20TrustBoost%20GH%20Help%20Centre%2C%20I%20need%20help." target="_blank" rel="noopener noreferrer" aria-label="Chat with TrustBoost GH Help Centre on WhatsApp" title="Help Centre">
+  <span aria-hidden="true">?</span>
+  <small>Help</small>
+</a>
 </body>
 </html>
 
@@ -909,4 +914,17 @@ body:before{
 input,select{background:#030b18!important;border-color:#203a5a!important}
 .btn.primary{background:linear-gradient(100deg,#00aaff,#075cff)!important;color:#fff!important}
 
+
+/* Small floating WhatsApp Help Centre shortcut */
+#trustboostHelp{
+ position:fixed!important;right:16px!important;bottom:calc(18px + env(safe-area-inset-bottom))!important;
+ z-index:99999!important;width:54px!important;height:54px!important;border-radius:50%!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:0!important;background:#20c96b!important;color:#052313!important;text-decoration:none!important;
+ border:2px solid rgba(255,255,255,.85)!important;box-shadow:0 5px 18px rgba(0,0,0,.35)!important;
+ font-family:inherit!important;line-height:1!important;
+}
+#trustboostHelp span{font-size:25px!important;font-weight:900!important;line-height:25px!important}
+#trustboostHelp small{font-size:9px!important;font-weight:800!important;line-height:11px!important}
+#trustboostHelp:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
 </style>
