@@ -174,6 +174,20 @@ body:not(.signed-in) #authModal .dialog{color:#17345a!important}
 @media(max-width:420px){.invite-hero{padding:20px 15px;border-radius:23px}.invite-stats{gap:7px;padding:9px}.invite-stat{padding:12px 8px}.invite-stat small{font-size:10px}}
 
 .country-options{max-height:min(56vh,520px);overflow-y:auto;border:1px solid #352d38;border-radius:16px;margin-top:12px;background:#19151d}.country-option{width:100%;display:flex;align-items:center;gap:14px;padding:13px 14px;text-align:left;background:transparent;color:var(--text);border-bottom:1px solid #352d38}.country-option:last-child{border-bottom:0}.country-option:active,.country-option:hover{background:#302032}.country-option-flag{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#251e29;font-size:27px;flex:none}.country-option-copy{display:flex;flex:1;flex-direction:column;gap:2px}.country-option-copy strong{font-size:16px}.country-option-copy small{font-size:13px;color:var(--muted)}.country-option b{color:#f02bd0;font-size:20px}.country-no-results{padding:12px 16px}#settingsBody #countrySearch{margin-top:8px;padding:14px 15px;border-radius:14px}
+
+/* Official-style social platform logo tiles */
+#platforms .platform{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:145px;text-align:center;padding:15px 8px}
+#platforms .brand-icon{width:66px;height:66px;border-radius:19px;display:grid;place-items:center;flex:none;box-shadow:0 5px 14px #0003}
+#platforms .brand-icon img{width:37px;height:37px;object-fit:contain;display:block}
+#platforms .brand-icon.tiktok{background:#050505}
+#platforms .brand-icon.instagram{background:linear-gradient(145deg,#ffb347,#f02b78 55%,#7846d9)}
+#platforms .brand-icon.facebook{background:#0866ff}
+#platforms .brand-icon.telegram{background:#28a8e9}
+#platforms .brand-icon.youtube{background:#ff1010}
+#platforms .brand-icon.whatsapp{background:#20c96b}
+#platforms .brand-icon.xbrand{background:#050505}
+#platforms .platform strong{font-size:16px;margin:0}
+@media(max-width:600px){#platforms .platform{height:142px;min-height:142px;padding:10px 4px;gap:8px}#platforms .brand-icon{width:58px;height:58px;border-radius:17px}#platforms .brand-icon img{width:33px;height:33px}#platforms .platform strong{font-size:14px}}
 </style></style>
 <style>.referral-page{padding:12px 0 30px;min-height:calc(100dvh - 180px)}.referral-available{border:1px solid #352d38;background:#1b161e;border-radius:24px;padding:28px 20px;text-align:center;margin:8px 4px 28px}.referral-available>span{display:block;color:var(--muted);font-size:15px;font-weight:650}.referral-available>strong{display:block;font-size:clamp(42px,10vw,58px);font-weight:900;margin:22px 0 20px;line-height:1.1}.referral-available button{width:100%;padding:18px 12px;border-radius:17px;background:#f02bd0;color:#170a17;font-size:18px;font-weight:850}.referral-available button:disabled{opacity:.6}.referral-available p{color:var(--muted);margin:22px 0 0;font-size:14px}.referral-invite-row{width:calc(100% - 8px);margin:0 4px;display:flex;align-items:center;gap:14px;text-align:left;padding:18px 16px;border:1px solid #352d38;border-radius:22px;background:#1b161e;color:var(--text)}.referral-gift{width:58px;height:58px;display:grid;place-items:center;flex:none;border-radius:17px;background:#35102f;color:#f02bd0;font-size:29px}.referral-invite-row>span:nth-child(2){display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}.referral-invite-row strong{font-size:17px}.referral-invite-row small{font-size:13px;line-height:1.6;color:var(--muted)}.referral-invite-row>b{font-size:30px;color:var(--muted);font-weight:400}@media(max-width:600px){.referral-available{padding:25px 16px}.referral-invite-row{padding:15px 13px;gap:12px}}</style>
 </head>
@@ -183,13 +197,13 @@ body:not(.signed-in) #authModal .dialog{color:#17345a!important}
 <main><section class="hero"><div class="eyebrow">Your social growth workspace</div><h1>Grow your presence.<br><span style="color:var(--accent)">Build with confidence.</span></h1><p>Choose a platform, select a service and submit an order request securely.</p></section>
 <div class="notice"><strong>Payment status:</strong> Orders are saved as awaiting payment. No wallet funding, payment collection or automatic service delivery is enabled until a verified payment provider and fulfilment API are configured.</div>
 <section id="platformSection" class="app-section" data-page="order"><div class="section-head"><div><h2>What do you want to grow?</h2><div class="muted">Select where you want to grow.</div></div></div><div class="grid" id="platforms">
-<button class="platform" data-platform="TikTok"><span class="emoji">🎵</span><strong>TikTok</strong><span class="hint">Video & creator growth</span></button>
-<button class="platform" data-platform="Instagram"><span class="emoji">📸</span><strong>Instagram</strong><span class="hint">Profile & engagement</span></button>
-<button class="platform" data-platform="Facebook"><span class="emoji">ⓕ</span><strong>Facebook</strong><span class="hint">Pages & posts</span></button>
-<button class="platform" data-platform="Telegram"><span class="emoji">✈️</span><strong>Telegram</strong><span class="hint">Channels & groups</span></button>
-<button class="platform" data-platform="YouTube"><span class="emoji">▶️</span><strong>YouTube</strong><span class="hint">Video & channel growth</span></button>
-<button class="platform" data-platform="WhatsApp"><span class="emoji">💬</span><strong>WhatsApp</strong><span class="hint">Business visibility</span></button>
-<button class="platform" data-platform="X"><span class="emoji">𝕏</span><strong>X</strong><span class="hint">Posts & profile</span></button></div></section>
+<button class="platform" data-platform="TikTok"><span class="brand-icon tiktok"><img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="TikTok logo"></span><strong>TikTok</strong><span class="hint">Video & creator growth</span></button>
+<button class="platform" data-platform="Instagram"><span class="brand-icon instagram"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="Instagram logo"></span><strong>Instagram</strong><span class="hint">Profile & engagement</span></button>
+<button class="platform" data-platform="Facebook"><span class="brand-icon facebook"><img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="Facebook logo"></span><strong>Facebook</strong><span class="hint">Pages & posts</span></button>
+<button class="platform" data-platform="Telegram"><span class="brand-icon telegram"><img src="https://cdn.simpleicons.org/telegram/FFFFFF" alt="Telegram logo"></span><strong>Telegram</strong><span class="hint">Channels & groups</span></button>
+<button class="platform" data-platform="YouTube"><span class="brand-icon youtube"><img src="https://cdn.simpleicons.org/youtube/FFFFFF" alt="YouTube logo"></span><strong>YouTube</strong><span class="hint">Video & channel growth</span></button>
+<button class="platform" data-platform="WhatsApp"><span class="brand-icon whatsapp"><img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt="WhatsApp logo"></span><strong>WhatsApp</strong><span class="hint">Business visibility</span></button>
+<button class="platform" data-platform="X"><span class="brand-icon xbrand"><img src="https://cdn.simpleicons.org/x/FFFFFF" alt="X logo"></span><strong>X</strong><span class="hint">Posts & profile</span></button></div></section>
 <section class="panel app-section" id="orderPanel" data-page="order"><div class="section-head" style="margin-top:0"><div><h2>Prepare an order</h2><div class="muted">Sign in before submitting an order.</div></div></div>
 <form id="orderForm" class="formgrid">
 <div class="field"><label for="platform">Platform</label><select id="platform" required><option value="">Select platform</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>Telegram</option><option>YouTube</option><option>WhatsApp</option><option>X</option></select></div>
