@@ -663,6 +663,23 @@ body:not(.signed-in) #authModal #authStatus{color:#536b85!important}
 body:not(.signed-in) #authModal .dialog .hint{color:#60798b!important}
 </style>
 
+
+<style id="trustboost-mobile-width-fix">
+/* Keep the signed-in app flush to the full screen width; prevent right-side black gutters. */
+html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+body.signed-in{width:100%;max-width:100%;overflow-x:hidden}
+body.signed-in .wrap{width:100%;max-width:760px;margin-left:auto;margin-right:auto;min-width:0}
+body.signed-in .top{width:auto;max-width:none;min-width:0;box-sizing:border-box}
+body.signed-in .top,body.signed-in .bottom-nav{left:0;right:0}
+body.signed-in main,body.signed-in section,body.signed-in .panel,body.signed-in .wallet-card,body.signed-in .orders-page,body.signed-in .app-section{min-width:0;max-width:100%}
+body.signed-in img,body.signed-in input,body.signed-in select,body.signed-in button{max-width:100%}
+@media(max-width:600px){
+ body.signed-in .wrap{width:100%;padding-left:12px;padding-right:12px}
+ body.signed-in .top{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px;width:calc(100% + 24px)}
+ body.signed-in .account-summary{flex-shrink:0}
+}
+</style>
+
 </body>
 </body>
 </html>
