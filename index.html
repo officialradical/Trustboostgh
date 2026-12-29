@@ -276,14 +276,14 @@ body:not(.signed-in) #authModal .dialog{color:#17345a!important}
 <button type="button" data-tab="orders"><span class="nav-icon">☷</span><span>My orders</span></button>
 <button type="button" data-tab="wallet"><span class="nav-icon">▣</span><span>Wallet</span></button>
 <button type="button" data-tab="more"><span class="nav-icon">☰</span><span>More</span></button>
-</nav><div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="dialog"><button class="close" id="closeModal" aria-label="Close">×</button><div class="auth-welcome"><p class="auth-welcome-kicker" style="letter-spacing:0;text-transform:none;font-size:16px;font-weight:800">Super fast panel site</p><h2 id="authTitle">Create your account</h2><p>We're happy you're here! ✨ Create your free account and take the first step towards growing your online presence. Your next big moment starts here.</p></div><div class="tabs"><button class="btn primary" type="button" id="tabSignup">Sign up</button><button class="btn" type="button" id="tabLogin">Log in</button></div>
+</nav><div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="dialog"><button class="close" id="closeModal" aria-label="Close">×</button><div class="auth-welcome"><p class="auth-welcome-kicker" style="letter-spacing:0;text-transform:none;font-size:16px;font-weight:800">Super fast panel site</p><h2 id="authTitle">Create your account</h2><p>We're happy you're here! ✨ Create your free account and take the first step towards growing your online presence. Your next big moment starts here.</p></div><div class="tabs"><button class="btn primary" type="button" id="tabSignup" onclick="window.trustBoostSetAuthMode('signup')">Sign up</button><button class="btn" type="button" id="tabLogin" onclick="window.trustBoostSetAuthMode('login')">Log in</button></div>
 <form id="authForm"><div class="field signup-only"><label for="username">Username</label><input id="username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="Choose a username"></div><div class="field"><label for="email">Gmail address</label><input id="email" type="email" autocomplete="email" required placeholder="you@gmail.com"></div><div class="field signup-only" style="margin-top:12px"><label for="phoneNumber">Phone number / WhatsApp</label><input id="phoneNumber" type="tel" autocomplete="tel" minlength="7" maxlength="20" placeholder="+233 ..."></div><div class="field" style="margin-top:12px"><label for="password">Password</label><input id="password" type="password" autocomplete="new-password" required placeholder="Enter your password"></div><div class="field signup-only" style="margin-top:12px"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again"></div><button class="btn primary" style="width:100%;margin-top:16px" type="submit" id="authSubmit">Continue</button><button class="btn" style="width:100%;margin-top:10px" type="button" id="resendConfirm" hidden>Resend confirmation email</button><p class="hint" id="authStatus" role="status" aria-live="polite"></p></form></div></div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://dlpdbywklhrbnljbgyjd.supabase.co';
 const SUPABASE_KEY='sb_publishable_ov9S76-Qu5rMvnrJb_g3Wg_qHldKCu1';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-const $=s=>document.querySelector(s);let authMode='signup';$('#year').textContent=new Date().getFullYear();
+const $=s=>document.querySelector(s);let authMode='signup';window.addEventListener('trustboost-auth-mode',e=>{authMode=e.detail;});$('#year').textContent=new Date().getFullYear();
 function showAuth(mode){authMode=mode;$('#authTitle').textContent=mode==='signup'?'Create your account':'Welcome back';$('#tabSignup').classList.toggle('primary',mode==='signup');$('#tabLogin').classList.toggle('primary',mode==='login');document.querySelectorAll('.signup-only').forEach(el=>el.hidden=mode!=='signup');$('#username').required=mode==='signup';$('#phoneNumber').required=mode==='signup';$('#confirmPassword').required=mode==='signup';$('#password').autocomplete=mode==='signup'?'new-password':'current-password';$('#resendConfirm').hidden=true;$('#authModal').classList.add('open');$('#authStatus').textContent=mode==='signup'?'Choose a username, enter your Gmail, phone or WhatsApp number, and create a password.':'Enter your Gmail and password to log in.'}
 function closeAuth(){if(!document.body.classList.contains('signed-in'))return;$('#authModal').classList.remove('open')}
 window.__authTabChosen=false;const chooseAuthMode=mode=>{window.__authTabChosen=true;showAuth(mode);$('#authModal').classList.add('open');$('#authForm').scrollIntoView({behavior:'smooth',block:'center'});};$('#signupBtn').onclick=e=>{e.preventDefault();chooseAuthMode('signup')};$('#loginBtn').onclick=e=>{e.preventDefault();chooseAuthMode('login')};$('#tabSignup').onclick=e=>{e.preventDefault();e.stopPropagation();chooseAuthMode('signup')};$('#tabLogin').onclick=e=>{e.preventDefault();e.stopPropagation();chooseAuthMode('login')};$('#closeModal').onclick=closeAuth;$('#authModal').addEventListener('click',e=>{if(e.target===$('#authModal')&&document.body.classList.contains('signed-in'))closeAuth()});
@@ -385,6 +385,35 @@ $('#ordersSearchForm').addEventListener('submit',e=>{e.preventDefault();orderSea
 $('#ordersSearch').addEventListener('input',()=>{if(!$('#ordersSearch').value.trim()){orderSearchTerm='';renderOrders()}});
 document.querySelectorAll('.order-filter').forEach(b=>b.addEventListener('click',()=>{activeOrderFilter=b.dataset.status;document.querySelectorAll('.order-filter').forEach(x=>x.classList.toggle('active',x===b));renderOrders()}));
 $('#ordersList').addEventListener('click',e=>{if(e.target.id==='emptyPlaceOrder')showTab('order')});supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>refreshSession(session),0)});const {data:{session}}=await supabase.auth.getSession();await refreshSession(session);
+</script><script>
+window.trustBoostSetAuthMode=function(mode){
+ if(mode!=='login'&&mode!=='signup')return;
+ const form=document.getElementById('authForm');
+ const modal=document.getElementById('authModal');
+ const signup=document.getElementById('tabSignup');
+ const login=document.getElementById('tabLogin');
+ if(!form||!modal||!signup||!login)return;
+ document.querySelectorAll('.signup-only').forEach(el=>{el.hidden=mode!=='signup';});
+ const user=document.getElementById('username'),phone=document.getElementById('phoneNumber'),confirm=document.getElementById('confirmPassword'),pass=document.getElementById('password');
+ if(user)user.required=mode==='signup';
+ if(phone)phone.required=mode==='signup';
+ if(confirm)confirm.required=mode==='signup';
+ if(pass)pass.autocomplete=mode==='signup'?'new-password':'current-password';
+ signup.classList.toggle('primary',mode==='signup');
+ login.classList.toggle('primary',mode==='login');
+ const title=document.getElementById('authTitle');
+ if(title)title.textContent=mode==='signup'?'Create your account':'Welcome back';
+ const status=document.getElementById('authStatus');
+ if(status)status.textContent=mode==='signup'?'Choose a username, enter your Gmail, phone or WhatsApp number, and create a password.':'Enter your Gmail and password to log in.';
+ const resend=document.getElementById('resendConfirm');if(resend)resend.hidden=true;
+ modal.classList.add('open');
+ window.dispatchEvent(new CustomEvent('trustboost-auth-mode',{detail:mode}));
+};
+document.addEventListener('click',function(e){
+ const tab=e.target.closest('#tabSignup,#tabLogin');if(!tab)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ window.trustBoostSetAuthMode(tab.id==='tabLogin'?'login':'signup');
+},true);
 </script></body></html>
 <style>
 /* Large branded platform tiles inspired by the selected reference */
