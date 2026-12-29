@@ -600,3 +600,19 @@ document.addEventListener('submit',async function(e){
 .account-summary #headerBalance{color:#f2fff6!important}
 .top{background:#091b12!important}
 </style>
+
+
+/* Preserve the original blue-and-white signup/login screen; site theme applies after sign-in only */
+body:not(.signed-in){background:#071b2a!important;background-image:linear-gradient(145deg,#073b73 0%,#0758d8 48%,#0b9de8 100%)!important;color:#18384c!important}
+body:not(.signed-in) #authModal{background:linear-gradient(145deg,#073b73 0%,#0758d8 48%,#0b9de8 100%)!important}
+body:not(.signed-in) #authModal .dialog{background:#fff!important;color:#233e55!important;border:0!important;box-shadow:0 18px 45px #002c6533!important}
+body:not(.signed-in) .auth-welcome{color:#fff!important}
+body:not(.signed-in) .auth-welcome:before{color:#fff!important}
+body:not(.signed-in) .auth-welcome-kicker{color:#d9f4ff!important}
+body:not(.signed-in) .auth-welcome>p:last-child{color:#e2f4ff!important}
+body:not(.signed-in) #authForm label{color:#36536a!important}
+body:not(.signed-in) #authForm input{background:#e5f5fa!important;border:1px solid #d5edf7!important;color:#18384c!important}
+body:not(.signed-in) #authForm input::placeholder{color:#7b9aaa!important}
+body:not(.signed-in) .tabs .btn.primary,body:not(.signed-in) #authSubmit{background:#1257e8!important;color:#fff!important;border:0!important}
+body:not(.signed-in) .tabs .btn:not(.primary){background:#fff!important;color:#173b54!important;border:1px solid #d9eaf2!important}
+body:not(.signed-in) #authStatus{color:#536c7d!important}
