@@ -333,10 +333,10 @@ button, a, select { touch-action: manipulation; }
 <section class="panel app-section" id="orderPanel" data-page="order"><div class="section-head" style="margin-top:0"><div><h2>Prepare an order</h2><div class="muted">Choose your platform, service, quantity and target link to continue to secure payment.</div></div></div>
 <form id="orderForm" class="formgrid">
 <div class="field full"><label for="platform">Platform</label><select id="platform" required><option value="">Select platform</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>Telegram</option><option>YouTube</option><option>WhatsApp</option><option>X</option></select></div>
-<div class="field full"><label for="category">Category / service</label><select id="category" required><option value="">Choose a platform first</option></select><div class="hint" id="serviceHint">Choose the exact service you want to order.</div></div>
+<div class="field full"><label for="category">Category / service</label><select id="category" required><option value="">Choose a platform first</option></select><div class="hint" id="serviceHint">Choose the exact service you want to order.</div>
+<div class="field"><label for="link">Target link</label><input id="link" type="url" placeholder="https://…" required></div></div>
 <div id="serviceField" class="field full" hidden aria-hidden="true"><select id="service" tabindex="-1"><option value="">Select service</option></select></div>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="1000000" placeholder="e.g. 1000" required></div><div class="field full price-preview" id="pricePreview" aria-live="polite"><span class="price-caption">Estimated total</span><strong id="estimatedPrice">Select a priced service</strong><small id="priceBreakdown">Your price will appear here when you choose a service and quantity.</small></div>
-<div class="field"><label for="link">Target link</label><input id="link" type="url" placeholder="https://…" required></div>
 <div class="field full"><button class="btn primary" type="submit" id="orderSubmit">Submit order request</button><div id="orderStatus" class="status" role="status">Orders are saved securely with an awaiting-payment status.</div></div></form></section>
 <section class="app-section orders-page" id="myOrdersPanel" data-page="orders">
 <div class="orders-heading"><h1>My orders</h1><button class="refresh-icon" id="refreshOrders" type="button" aria-label="Refresh orders" title="Refresh">⟳</button></div>
