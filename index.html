@@ -330,8 +330,8 @@ button, a, select { touch-action: manipulation; }
 <section class="panel app-section" id="orderPanel" data-page="order"><div class="section-head" style="margin-top:0"><div><h2>Prepare an order</h2><div class="muted">Choose your platform, service, quantity and target link to continue to secure payment.</div></div></div>
 <form id="orderForm" class="formgrid">
 <div class="field full"><label for="platform">Platform</label><select id="platform" required><option value="">Select platform</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>Telegram</option><option>YouTube</option><option>WhatsApp</option><option>X</option></select></div>
-<div class="field full"><label for="category">Category</label><select id="category" required><option value="">Select category</option><option value="Followers">Followers</option><option value="Likes">Likes</option><option value="Views">Views</option><option value="Save">Save</option><option value="Share">Share</option></select></div>
-<div id="serviceField" class="field full" style="display:none!important" aria-hidden="true"><select id="service" tabindex="-1"><option value="">Select category first</option></select></div>
+<div class="field full"><label for="category">Category / service</label><select id="category" required><option value="">Choose a platform first</option></select><div class="hint" id="serviceHint">Choose the exact service you want to order.</div></div>
+<div id="serviceField" class="field full" hidden aria-hidden="true"><select id="service" tabindex="-1"><option value="">Select service</option></select></div>
 <div class="field"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="1000000" placeholder="e.g. 1000" required></div><div class="field full price-preview" id="pricePreview" aria-live="polite"><span class="price-caption">Estimated total</span><strong id="estimatedPrice">Select a priced service</strong><small id="priceBreakdown">Your price will appear here when you choose a service and quantity.</small></div>
 <div class="field"><label for="link">Target link</label><input id="link" type="url" placeholder="https://…" required></div>
 <div class="field full"><button class="btn primary" type="submit" id="orderSubmit">Submit order request</button><div id="orderStatus" class="status" role="status">Orders are saved securely with an awaiting-payment status.</div></div></form></section>
@@ -431,19 +431,23 @@ async function loadOrders(){const {data:{user}}=await supabase.auth.getUser();if
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let authBusy=false;$('#authForm').noValidate=true;$('#authForm').addEventListener('submit',async e=>{e.preventDefault();if(authBusy)return;const email=$('#email').value.trim().toLowerCase(),password=$('#password').value,username=$('#username').value.trim().toLowerCase(),phone_number=$('#phoneNumber').value.trim();if(authMode==='signup'){if(!/^[a-z0-9_]{3,24}$/.test(username)){$('#authStatus').textContent='Username must be 3–24 characters using letters, numbers or underscores.';return}if(password!==$('#confirmPassword').value){$('#authStatus').textContent='Your passwords do not match.';return}if(phone_number.replace(/\D/g,'').length<7){$('#authStatus').textContent='Enter a valid phone or WhatsApp number.';return}}const btn=$('#authSubmit');authBusy=true;btn.disabled=true;$('#resendConfirm').hidden=true;$('#authStatus').textContent=authMode==='signup'?'Creating your account…':'Signing you in…';try{let result;if(authMode==='signup')result=await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin,data:{username,phone_number,display_name:username,referral_code:(new URLSearchParams(window.location.search).get('ref')||'').toUpperCase()}}});else result=await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(authMode==='signup'&&!result.data.session){$('#authStatus').textContent='Account created! Please confirm your email using the link we sent, then log in.';$('#resendConfirm').hidden=false;}else{closeAuth();await refreshSession(result.data.session);$('#orderStatus').textContent='You are signed in. You can now submit an order request.'}}catch(err){const msg=String(err?.message||'');if(/duplicate key|profiles_username_unique|unique constraint/i.test(msg))$('#authStatus').textContent='That username is already in use. Please choose a different username, or log in to your existing account.';else if(/rate limit|too many requests/i.test(msg)){$('#authStatus').textContent='Too many confirmation emails were requested. Wait a little, then try again.';$('#resendConfirm').hidden=false;}else if(/already registered|user already exists/i.test(msg))$('#authStatus').textContent='This email already has an account. Switch to Log in.';else if(/email not confirmed/i.test(msg)){$('#authStatus').textContent='Please confirm your email first. Check your inbox and Spam.';$('#resendConfirm').hidden=false;}else $('#authStatus').textContent=msg||'Authentication failed. Check your details and try again.'}finally{authBusy=false;btn.disabled=false}});window.__authSubmitBound=true;
 async function doLogout(){const {error}=await supabase.auth.signOut();if(error)alert(error.message);else await refreshSession(null)}
-// Only provider services with IDs confirmed from the live ReliableSMM catalogue are offered.
-const ORDER_PRICES={
-'TikTok':{'Followers / subscribers':0.08,'Likes / reactions':0.03,'Views':0.01},
-'Instagram':{'Followers / subscribers':0.06,'Likes / reactions':0.02,'Views':0.01},
-'X':{'Followers / subscribers':0.12,'Likes / reactions':0.06,'Views':0.03},
-'WhatsApp':{'Followers / subscribers':0.10,'Likes / reactions':0.04}
+// Customer catalogue: exact service types identified from the ReliableSMM service screenshots.
+const PLATFORM_CATEGORIES={
+ 'TikTok':['Followers','Likes','Saves','Views'],
+ 'Instagram':['Followers','Likes','Reach / Impressions','Comments','Reposts'],
+ 'Facebook':[],
+ 'Telegram':[],
+ 'YouTube':['Subscribers','Likes','AdWords views','Comments','Video views'],
+ 'WhatsApp':[],
+ 'X':['Followers','Tweet views']
 };
-const ORDER_MINIMUMS={'TikTok':{'Followers / subscribers':500,'Likes / reactions':500,'Views':500},'Instagram':{'Followers / subscribers':100,'Likes / reactions':1,'Views':1},'X':{'Followers / subscribers':1,'Likes / reactions':1,'Views':1},'WhatsApp':{'Followers / subscribers':1,'Likes / reactions':1}};
+const ORDER_PRICES={};
+const ORDER_MINIMUMS={};
 const money=n=>'GH₵'+Number(n).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2});
 function refreshOrderPrice(){
  const platform=$('#platform').value,service=$('#service').value,qty=Number($('#quantity').value);
  const rate=ORDER_PRICES[platform]?.[service],box=$('#pricePreview');
- if(!rate){$('#estimatedPrice').textContent='Price unavailable';$('#priceBreakdown').textContent='Choose a platform, category and available service.';box.classList.add('unavailable');$('#orderSubmit').disabled=true;return}
+ if(!rate){$('#estimatedPrice').textContent='Price to be set';$('#priceBreakdown').textContent='This service will be available after its provider ID and selling price are saved in the admin page.';box.classList.add('unavailable');$('#orderSubmit').disabled=true;return}
  box.classList.remove('unavailable');
  if(!Number.isInteger(qty)||qty<(ORDER_MINIMUMS[platform]?.[service]||1)){$('#estimatedPrice').textContent='Enter quantity';$('#priceBreakdown').textContent='Minimum quantity: '+(ORDER_MINIMUMS[platform]?.[service]||1).toLocaleString('en-GH')+' · Rate: '+money(rate)+' per unit';$('#orderSubmit').disabled=true;return}
  const total=Math.round(rate*qty*100)/100;
@@ -451,18 +455,22 @@ function refreshOrderPrice(){
  $('#priceBreakdown').textContent=money(rate)+' per unit × '+qty.toLocaleString('en-GH')+' units';
  $('#orderSubmit').disabled=false;
 }
-const CATEGORY_SERVICES={Followers:['Followers / subscribers'],Likes:['Likes / reactions'],Views:['Views'],Save:['Saves'],Share:['Shares']};
 function updateServiceOptions(){
- const platform=$('#platform').value,category=$('#category').value,select=$('#service'),previous=select.value,services=ORDER_PRICES[platform]||{},allowed=CATEGORY_SERVICES[category]||[];
- select.innerHTML='<option value="">Select service</option>';
- allowed.filter(name=>services[name]).forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;select.appendChild(option)});
- select.disabled=!platform||!category||!select.options.length;
- if(allowed.includes(previous)&&services[previous])select.value=previous;
- else if(select.options.length>1)select.selectedIndex=1;
+ const platform=$('#platform').value,category=$('#category'),service=$('#service');
+ const names=PLATFORM_CATEGORIES[platform]||[];
+ category.innerHTML='<option value="">Select category / service</option>';
+ names.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;category.appendChild(option)});
+ service.innerHTML='<option value="">Select service</option>';
+ names.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;service.appendChild(option)});
+ category.disabled=!platform||!names.length;
+ if(!platform){$('#serviceHint').textContent='Choose a platform first.'}
+ else if(!names.length){$('#serviceHint').textContent='Screenshot-matched services for this platform have not been confirmed yet.'}
+ else{$('#serviceHint').textContent='Select the exact service type. Prices and provider IDs can be added in the admin page.'}
+ service.value=category.value;
  refreshOrderPrice();
 }
 $('#platform').addEventListener('change',()=>{ $('#category').value=''; updateServiceOptions(); });
-$('#category').addEventListener('change',updateServiceOptions);
+$('#category').addEventListener('change',()=>{$('#service').value=$('#category').value;refreshOrderPrice()});
 $('#service').addEventListener('change',refreshOrderPrice);
 $('#quantity').addEventListener('input',refreshOrderPrice);
 updateServiceOptions();
@@ -472,7 +480,7 @@ $('#orderForm').addEventListener('submit',async e=>{
  if(!user){$('#orderStatus').textContent='Please log in or create an account first.';showAuth('login');return}
  const platform=$('#platform').value,service=$('#service').value,quantity=Number($('#quantity').value),target_url=$('#link').value.trim();
  if(!platform||!service||!ORDER_PRICES[platform]?.[service]||!Number.isInteger(quantity)||quantity<1||quantity>1000000||!/^https?:\/\//i.test(target_url)){
-  $('#orderStatus').textContent='Choose a priced service, enter a valid quantity and provide a valid http or https link.';return
+  $('#orderStatus').textContent='Choose a service configured by the administrator, enter a valid quantity and provide a valid http or https link.';return
  }
  const btn=$('#orderSubmit');btn.disabled=true;$('#orderStatus').textContent='Checking your balance and submitting your order…';
  try{
