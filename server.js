@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const PORT = Number(process.env.PORT || 8080);
 const ROOT = path.resolve(__dirname);
-const API_URL = 'https://smmpanel.co/api/v2';
+const API_URL = 'https://reliablesmm.com/api/v2';
 
 function send(res, status, body, type = 'application/json; charset=utf-8') {
   res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
@@ -13,8 +13,8 @@ function send(res, status, body, type = 'application/json; charset=utf-8') {
 }
 
 async function providerRequest(action) {
-  const key = process.env.SMMPANEL_API_KEY;
-  if (!key) throw new Error('Provider API key is not configured on the server.');
+  const key = process.env.RELIABLESMM_API_KEY;
+  if (!key) throw new Error('ReliableSMM API key is not configured on the server.');
   const body = new URLSearchParams({ key, action });
   const response = await fetch(API_URL, {
     method: 'POST',
