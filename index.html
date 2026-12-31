@@ -434,9 +434,11 @@ async function doLogout(){const {error}=await supabase.auth.signOut();if(error)a
 // Only provider services with IDs confirmed from the live ReliableSMM catalogue are offered.
 const ORDER_PRICES={
 'TikTok':{'Followers / subscribers':0.08,'Likes / reactions':0.03,'Views':0.01},
-'Instagram':{'Followers / subscribers':0.06,'Likes / reactions':0.02,'Views':0.01}
+'Instagram':{'Followers / subscribers':0.06,'Likes / reactions':0.02,'Views':0.01},
+'X':{'Followers / subscribers':0.12,'Likes / reactions':0.06,'Views':0.03},
+'WhatsApp':{'Followers / subscribers':0.10,'Likes / reactions':0.04}
 };
-const ORDER_MINIMUMS={'TikTok':{'Followers / subscribers':500,'Likes / reactions':500,'Views':500},'Instagram':{'Followers / subscribers':100,'Likes / reactions':1,'Views':1}};
+const ORDER_MINIMUMS={'TikTok':{'Followers / subscribers':500,'Likes / reactions':500,'Views':500},'Instagram':{'Followers / subscribers':100,'Likes / reactions':1,'Views':1},'X':{'Followers / subscribers':1,'Likes / reactions':1,'Views':1},'WhatsApp':{'Followers / subscribers':1,'Likes / reactions':1}};
 const money=n=>'GH₵'+Number(n).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2});
 function refreshOrderPrice(){
  const platform=$('#platform').value,service=$('#service').value,qty=Number($('#quantity').value);
