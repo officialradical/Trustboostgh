@@ -35,6 +35,17 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && url.pathname === '/api/health') {
     return send(res, 200, { ok: true, service: 'TrustBoost GH API', providerKeyConfigured: Boolean(process.env.RELIABLESMM_API_KEY) });
   }
+  if (req.method === 'GET' && url.pathname === '/api/smm/balance') {
+    try {
+      const data = await providerRequest('balance');
+      if (!data || typeof data !== 'object' || data.balance === undefined || data.error) {
+        return send(res, 502, { error: String(data?.error || 'Unexpected balance response from provider.') });
+      }
+      return send(res, 200, { balance: String(data.balance), currency: String(data.currency || 'unknown') });
+    } catch (error) {
+      return send(res, 502, { error: error.message || 'Could not contact the provider.' });
+    }
+  }
   if (req.method === 'GET' && url.pathname === '/api/smm/services') {
     try {
       const data = await providerRequest('services');
