@@ -446,6 +446,7 @@ const PLATFORM_CATEGORIES={
 };
 const ORDER_PRICES={};
 const ORDER_MINIMUMS={};
+let SERVICE_CATALOG=[];
 const money=n=>'GH₵'+Number(n).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2});
 function refreshOrderPrice(){
  const platform=$('#platform').value,service=$('#service').value,qty=Number($('#quantity').value);
@@ -460,7 +461,8 @@ function refreshOrderPrice(){
 }
 function updateServiceOptions(){
  const platform=$('#platform').value,category=$('#category'),service=$('#service');
- const names=PLATFORM_CATEGORIES[platform]||[];
+ const liveNames=SERVICE_CATALOG.filter(m=>m.platform===platform).map(m=>m.service_name);
+ const names=liveNames.length?liveNames:(PLATFORM_CATEGORIES[platform]||[]);
  category.innerHTML='<option value="">Select category / service</option>';
  names.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;category.appendChild(option)});
  service.innerHTML='<option value="">Select service</option>';
@@ -468,7 +470,7 @@ function updateServiceOptions(){
  category.disabled=!platform||!names.length;
  if(!platform){$('#serviceHint').textContent='Choose a platform first.'}
  else if(!names.length){$('#serviceHint').textContent='Screenshot-matched services for this platform have not been confirmed yet.'}
- else{$('#serviceHint').textContent='Select the exact service type. Prices and provider IDs can be added in the admin page.'}
+ else if(liveNames.length){$('#serviceHint').textContent='Choose an available service. Price and quantity limits are loaded from the admin page.'}else{$('#serviceHint').textContent='No enabled, priced services are available for this platform yet. Check the admin Service Manager.'}
  service.value=category.value;
  refreshOrderPrice();
 }
@@ -476,7 +478,28 @@ $('#platform').addEventListener('change',()=>{ $('#category').value=''; updateSe
 $('#category').addEventListener('change',()=>{$('#service').value=$('#category').value;refreshOrderPrice()});
 $('#service').addEventListener('change',refreshOrderPrice);
 $('#quantity').addEventListener('input',refreshOrderPrice);
+async function loadServiceCatalog(){
+ try{
+  const {data,error}=await supabase.functions.invoke('trustboost-payments',{body:{action:'public-service-catalog'}});
+  if(error)throw error;
+  SERVICE_CATALOG=Array.isArray(data?.services)?data.services:[];
+  for(const key of Object.keys(ORDER_PRICES))delete ORDER_PRICES[key];
+  for(const key of Object.keys(ORDER_MINIMUMS))delete ORDER_MINIMUMS[key];
+  SERVICE_CATALOG.forEach(m=>{
+   ORDER_PRICES[m.platform] ||= {};
+   ORDER_MINIMUMS[m.platform] ||= {};
+   ORDER_PRICES[m.platform][m.service_name]=Number(m.unit_price_ghs);
+   ORDER_MINIMUMS[m.platform][m.service_name]=Number(m.min_quantity||1);
+  });
+  updateServiceOptions();
+ }catch(err){
+  console.error('Could not load admin service prices',err);
+  $('#serviceHint').textContent='Could not load current services and prices. Refresh the page or contact support.';
+  refreshOrderPrice();
+ }
+}
 updateServiceOptions();
+loadServiceCatalog();
 $('#orderForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const {data:{user}}=await supabase.auth.getUser();
