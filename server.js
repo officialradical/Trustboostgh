@@ -33,7 +33,7 @@ async function providerRequest(action) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   if (req.method === 'GET' && url.pathname === '/api/health') {
-    return send(res, 200, { ok: true, service: 'TrustBoost GH API', providerKeyConfigured: Boolean(process.env.SMMPANEL_API_KEY) });
+    return send(res, 200, { ok: true, service: 'TrustBoost GH API', providerKeyConfigured: Boolean(process.env.RELIABLESMM_API_KEY) });
   }
   if (req.method === 'GET' && url.pathname === '/api/smm/services') {
     try {
